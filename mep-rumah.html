@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rancangan MEP Rumah</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE: lembar gambar kerja tukang, tenang dan teknis.
+   IDEA: satu set gambar MEP seperti cetakan biru tender, pasangan Gambar Arsitektur Lantai 2.
+   PICTURE: dua denah berskala (plumbing, listrik) dengan jalur berwarna, plus skematik air.
+   COLOUR and TYPE: kertas putih, tinta biru tua; biru air bersih, merah air panas, coklat buangan, kuning listrik. Archivo Narrow + Archivo + Plex Mono.
+   LAYOUT: satu kolom: ringkasan, denah plumbing, skematik, denah listrik, tabel, catatan. */
+:root{color-scheme:light dark;
+--paper:light-dark(#fbfbf8,#12171c);--sheet:light-dark(#fff,#182028);--ink:light-dark(#1b2a3a,#dfe7ee);--muted:light-dark(#566373,#9aa8b5);--line:light-dark(#cfd5db,#33404c);
+--zi:light-dark(#f3f5f7,#1d262f);--zo:light-dark(#e9f1ea,#1c2a22);--zk:light-dark(#e3eef5,#1f3240);--slab:light-dark(#d8e3ec,#24323f);
+--blue:light-dark(#1f6fb2,#6db3ee);--red:light-dark(#c0392b,#ff7a66);--brown:light-dark(#7a5230,#d2a172);--teal:light-dark(#178a86,#5fd0c9);--yel:light-dark(#e2a400,#ffcf4a);--grey:light-dark(#7c8794,#8a96a3);--hl:light-dark(#fff4d6,#3a3220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:28px max(4vw,16px) 56px;display:flex;flex-direction:column;gap:30px}
+h1,h2,h3{font-family:"Archivo Narrow","Arial Narrow",Arial,sans-serif;margin:0;line-height:1.08}
+h2{font-size:24px;font-weight:600}
+.sub{color:var(--muted);margin:4px 0 12px;max-width:72ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body><div class="wrap">
+
+<style>
+header.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1{font-size:clamp(30px,5vw,44px);font-weight:700;text-wrap:balance}
+.lead{margin:8px 0 0;color:var(--muted);max-width:70ch}
+.meta{font:12px/1.6 "IBM Plex Mono",monospace;color:var(--muted);text-align:right}
+@media(max-width:640px){header.tb{grid-template-columns:1fr}.meta{text-align:left}}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.sum div{background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+.sum b{display:block;font-family:"Archivo Narrow",sans-serif;font-size:17px;margin-bottom:2px}
+.sum p{margin:0;font-size:14.5px;color:var(--muted)}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+.toc a{color:var(--blue)}
+</style>
+<header class="tb">
+  <div><h1>Rancangan MEP Lantai 1 dan 2</h1>
+  <p class="lead">Plumbing dan elektrikal rumah Jogokerten sebagai dasar perkiraan harga dari kontraktor. Lantai 2 mengikuti Gambar Arsitektur Lantai 2; lantai 1 memakai denah yang disederhanakan. Posisi titik bersifat usulan dan boleh digeser di lapangan. Prioritas pengerjaan lantai 2.</p></div>
+  <div class="meta">Rumah Jogokerten, Trimulyo<br>draf MEP lt. 1 + 2 · 7 Des 2026<br>elevasi dari atas dag lt. 2 (±0,00)</div>
+</header>
+<div class="sum">
+  <div><b>Air bersih</b><p>Sumur bor → tandon 600–800 L di dag lorong → gravitasi ke 2 KM, opsi booster dengan by-pass.</p></div>
+  <div><b>Buangan</b><p>4 pipa sudah tertanam di dak (2 kloset, 2 floor drain, perlu dicek). Tinggal pipa di atas dak, turun ke lt. 1, ke sapiteng dan resapan.</p></div>
+  <div><b>Listrik</b><p>PLN sudah terpasang, instalasi dalam belum ada. Lantai 2 diberi panel cabang sendiri, tanpa AC tapi siap AC.</p></div>
+  <div><b>Lantai 1</b><p>Instalasi belum ada. Panel utama, pompa sumur, dapur, laundry, KM bawah tangga, dan buangan ke sapiteng/resapan di halaman depan.</p></div>
+  <div><b>Disiapkan, belum dipasang</b><p>Jalur air panas + stop kontak water heater, jalur AC kedua kamar, jalur ke lantai 1.</p></div>
+</div>
+<ul class="toc"><li><a href="#plumbing">1. Plumbing lt. 2</a></li><li><a href="#skematik">2. Skematik air</a></li><li><a href="#listrik">3. Listrik lt. 2</a></li><li><a href="#plumbing1">4. Plumbing lt. 1</a></li><li><a href="#listrik1">5. Listrik lt. 1</a></li><li><a href="#daftar">6. Daftar titik</a></li><li><a href="#spek">7. Spesifikasi</a></li><li><a href="#catatan">8. Catatan survei</a></li></ul>
+
+<style>
+.fig{background:var(--sheet);border:1px solid var(--line);border-radius:4px;margin:0;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.svgwrap{overflow-x:auto}
+.svgwrap svg{display:block;width:100%;height:auto;min-width:560px;max-width:680px;margin:0 auto}
+.svgwrap.wide svg{max-width:820px;min-width:600px}
+.cap{margin:0;color:var(--muted);font-size:14px;max-width:76ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin:0;padding:0;list-style:none}
+.legend li{display:inline-flex;align-items:center;gap:7px}
+.ln{display:inline-block;width:26px;height:0;border-top:3px solid}
+svg text{font-family:"Archivo Narrow","Arial Narrow",sans-serif;fill:var(--ink)}
+svg .rl{font-size:12px;letter-spacing:.05em;fill:var(--muted)}
+svg .tz{font-size:11px;fill:var(--muted);letter-spacing:.04em}
+svg .ts2{font-size:10.5px;fill:var(--muted);font-style:italic}
+svg .tb{font:11px "IBM Plex Mono",monospace;fill:var(--blue)}
+svg .axis{stroke:var(--muted);stroke-width:.6}
+svg .zi{fill:var(--zi)} svg .zo{fill:var(--zo);stroke:var(--muted);stroke-width:.5;stroke-dasharray:4 3} svg .zk{fill:var(--zk)}
+svg .void{fill:var(--sheet);stroke:var(--muted);stroke-width:.8;stroke-dasharray:2 3}
+svg .slab{fill:var(--slab);stroke:var(--muted);stroke-width:.6}
+svg .above{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:6 4}
+svg .wall{stroke:var(--ink);stroke-width:8;stroke-linecap:square;opacity:.82}
+svg .door{stroke:var(--muted);stroke-width:1.2}
+svg .rail{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:1 3;stroke-linecap:round}
+svg .col{fill:var(--ink)} svg .colp{fill:var(--sheet);stroke:var(--ink);stroke-width:1.6}
+svg .tandon{fill:var(--sheet);stroke:var(--blue);stroke-width:1.6}
+svg .boost{fill:var(--sheet);stroke:var(--blue);stroke-width:1.6}
+svg .tagb{font:600 10.5px "IBM Plex Mono",monospace;fill:var(--blue)}
+svg .tagr{font:600 9.5px "IBM Plex Mono",monospace;fill:var(--red)}
+svg .pw{fill:none;stroke:var(--blue);stroke-width:2.4}
+svg .pwa{fill:none;stroke:var(--blue);stroke-width:2.4;stroke-dasharray:9 4}
+svg .ph{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:5 3}
+svg .pk{fill:none;stroke:var(--brown);stroke-width:2.4}
+svg .pv{fill:none;stroke:var(--grey);stroke-width:2;stroke-dasharray:2 3}
+svg .rise{fill:var(--blue)} svg .down{fill:var(--sheet);stroke:var(--blue);stroke-width:2}
+svg .wh{fill:var(--sheet);stroke:var(--red);stroke-width:1.6}
+svg .fx{fill:var(--sheet);stroke:var(--ink);stroke-width:1.1} svg .fxd{fill:var(--ink)}
+svg .fdr{fill:var(--sheet);stroke:var(--brown);stroke-width:1.6} svg .fdl{stroke:var(--brown);stroke-width:1.2}
+svg .shz{fill:none;stroke:var(--blue);stroke-width:.8;stroke-dasharray:3 2}
+svg .stub{fill:none;stroke:var(--brown);stroke-width:2;stroke-dasharray:3 2}
+svg .rain{fill:var(--sheet);stroke:var(--teal);stroke-width:2}
+svg .tblue{font-size:11px;fill:var(--blue)} svg .tred{font-size:11px;fill:var(--red)} svg .tteal{font-size:11px;fill:var(--teal)} svg .tgrey{font-size:11px;fill:var(--grey)}
+svg .lmp{fill:var(--yel);stroke:var(--ink);stroke-width:1} svg .lmpo{fill:var(--sheet);stroke:var(--yel);stroke-width:2.2} svg .lx{stroke:var(--ink);stroke-width:1}
+svg .fan{fill:var(--ink)} svg .fanb{fill:none;stroke:var(--ink);stroke-width:1.1}
+svg .sw{fill:var(--sheet);stroke:var(--ink);stroke-width:1.6}
+svg .tags{font:500 9.5px "IBM Plex Mono",monospace;fill:var(--ink)}
+svg .sk{fill:var(--sheet);stroke:var(--ink);stroke-width:1.4} svg .skl{stroke:var(--ink);stroke-width:1.4}
+svg .sko{fill:var(--sheet);stroke:var(--teal);stroke-width:2} svg .skw{fill:var(--sheet);stroke:var(--red);stroke-width:2} svg .ska{fill:var(--sheet);stroke:var(--blue);stroke-width:2}
+svg .ac{fill:var(--sheet);stroke:var(--blue);stroke-width:1.4;stroke-dasharray:3 2} svg .tagac{font:500 10px "IBM Plex Mono",monospace;fill:var(--blue)}
+svg .odu{fill:var(--sheet);stroke:var(--blue);stroke-width:1.2;stroke-dasharray:3 2} svg .odul{fill:none;stroke:var(--blue);stroke-width:1}
+svg .acp{stroke:var(--blue);stroke-width:1.4;stroke-dasharray:2 2}
+svg .panel{fill:var(--ink)} svg .tagp{font:600 11px "IBM Plex Mono",monospace;fill:var(--ink)}
+svg .feed{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:7 3}
+svg .ctl{fill:none;stroke:var(--grey);stroke-width:1.4;stroke-dasharray:6 2 2 2}
+svg .lvl{stroke:var(--line);stroke-width:1;stroke-dasharray:4 4}
+svg .tandonS{fill:var(--sheet);stroke:var(--blue);stroke-width:1.8}
+svg .pwS{fill:none;stroke:var(--blue);stroke-width:2.6}
+svg .phS{fill:none;stroke:var(--red);stroke-width:2.2;stroke-dasharray:5 3}
+svg .vlv{fill:var(--sheet);stroke:var(--ink);stroke-width:1.4}
+svg .boostS{fill:var(--sheet);stroke:var(--blue);stroke-width:1.8}
+svg .leaf{stroke:var(--ink);stroke-width:1.6} svg .swing{fill:none;stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 2}
+svg .callout{fill:none;stroke:var(--red);stroke-width:1;stroke-dasharray:5 3}
+svg .tdet{font-size:11px;fill:var(--ink)} svg .tbrown{font-size:11px;fill:var(--brown)}
+svg .fence{stroke:var(--muted);stroke-width:3;stroke-dasharray:10 4}
+svg .counter{fill:var(--zk);stroke:var(--muted);stroke-width:.8}
+svg .well{fill:var(--sheet);stroke:var(--blue);stroke-width:2.2} svg .tap{fill:var(--blue)}
+svg .fx2{fill:var(--sheet);stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2}
+svg .pb{fill:none;stroke:var(--brown);stroke-width:3.4} svg .pk2{fill:none;stroke:var(--brown);stroke-width:2.4;stroke-dasharray:8 4}
+svg .pr{fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:7 3}
+svg .tank{fill:var(--sheet);stroke:var(--brown);stroke-width:1.6}
+svg .kwh{fill:var(--sheet);stroke:var(--ink);stroke-width:1.6} svg .arde{fill:none;stroke:var(--grey);stroke-width:1.8}
+svg .data{fill:var(--sheet);stroke:var(--teal);stroke-width:1.6} svg .tv{fill:var(--ink)}
+svg .chk{fill:var(--ink)} svg .fxS{fill:var(--ink)} svg .whS{fill:var(--sheet);stroke:var(--red);stroke-width:1.8}
+</style>
+
+<section id="plumbing"><h2>1. Denah plumbing</h2>
+<p class="sub">Air bersih turun dari tandon lewat atas plafon, lalu satu pipa turun di dinding antar KM untuk melayani kedua KM. Buangan memakai 4 pipa yang sudah tertanam di dak.</p>
+<figure class="fig"><div class="svgwrap"><svg viewBox="0 0 666 790" role="img" aria-label="Denah plumbing lantai 2" xmlns="http://www.w3.org/2000/svg"><rect x="110.0" y="80.0" width="392.0" height="112.0" class="zo"/>
+<rect x="278.0" y="192.0" width="224.0" height="56.0" class="zo"/>
+<rect x="110.0" y="668.0" width="168.0" height="72.8" class="zo"/>
+<rect x="110.0" y="192.0" width="168.0" height="476.0" class="zi"/>
+<rect x="278.0" y="248.0" width="224.0" height="420.0" class="zi"/>
+<rect x="278.0" y="416.0" width="224.0" height="84.0" class="zk"/>
+<rect x="115.6" y="253.6" width="106.39999999999999" height="190.4" class="void"/>
+<rect x="502.0" y="248.0" width="44.800000000000004" height="420.0" class="slab"/>
+<rect x="110.0" y="158.39999999999998" width="168.0" height="89.60000000000001" class="above"/>
+<line x1="110.0" y1="192.0" x2="110.0" y2="668.0" class="wall"/>
+<line x1="110.0" y1="192.0" x2="219.2" y2="192.0" class="wall"/>
+<line x1="269.6" y1="192.0" x2="278.0" y2="192.0" class="wall"/>
+<line x1="278.0" y1="192.0" x2="278.0" y2="248.0" class="wall"/>
+<line x1="278.0" y1="248.0" x2="502.0" y2="248.0" class="wall"/>
+<line x1="502.0" y1="248.0" x2="502.0" y2="668.0" class="wall"/>
+<line x1="110.0" y1="668.0" x2="210.8" y2="668.0" class="wall"/>
+<line x1="261.20000000000005" y1="668.0" x2="502.0" y2="668.0" class="wall"/>
+<line x1="278.0" y1="248.0" x2="278.0" y2="357.2" class="wall"/>
+<line x1="278.0" y1="407.59999999999997" x2="278.0" y2="435.59999999999997" class="wall"/>
+<line x1="278.0" y1="480.40000000000003" x2="278.0" y2="519.5999999999999" class="wall"/>
+<line x1="278.0" y1="570.0" x2="278.0" y2="668.0" class="wall"/>
+<line x1="278.0" y1="416.0" x2="502.0" y2="416.0" class="wall"/>
+<line x1="278.0" y1="500.0" x2="420.8" y2="500.0" class="wall"/>
+<line x1="465.59999999999997" y1="500.0" x2="502.0" y2="500.0" class="wall"/>
+<line x1="390.0" y1="416.0" x2="390.0" y2="500.0" class="wall"/>
+<line x1="219.2" y1="192.0" x2="269.6" y2="192.0" class="door"/>
+<line x1="210.8" y1="668.0" x2="261.20000000000005" y2="668.0" class="door"/>
+<line x1="278.0" y1="357.2" x2="278.0" y2="407.59999999999997" class="door"/>
+<line x1="278.0" y1="435.59999999999997" x2="278.0" y2="480.40000000000003" class="door"/>
+<line x1="278.0" y1="519.5999999999999" x2="278.0" y2="570.0" class="door"/>
+<line x1="420.8" y1="500.0" x2="465.59999999999997" y2="500.0" class="door"/>
+<line x1="278.0" y1="480.40000000000003" x2="322.79999999999995" y2="480.40000000000003" class="leaf"/><path d="M278.0 435.59999999999997 A44.800000000000004 44.800000000000004 0 0 1 322.79999999999995 480.40000000000003" class="swing"/>
+<line x1="465.59999999999997" y1="500.0" x2="465.59999999999997" y2="544.8000000000001" class="leaf"/><path d="M420.8 500.0 A44.800000000000004 44.800000000000004 0 0 0 465.59999999999997 544.8000000000001" class="swing"/>
+<line x1="222.0" y1="253.6" x2="222.0" y2="444.0" class="rail"/>
+<polyline points="110.0,192.0 110.0,80.0 502.0,80.0 502.0,248.0" class="rail"/>
+<polyline points="110.0,668.0 110.0,740.8000000000001 278.0,740.8000000000001 278.0,668.0" class="rail"/>
+<rect x="104.4" y="186.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="186.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="105.8" y="411.8" width="8.4" height="8.4" class="colp"/>
+<rect x="273.8" y="411.8" width="8.4" height="8.4" class="colp"/>
+<rect x="385.8" y="411.8" width="8.4" height="8.4" class="colp"/>
+<rect x="497.8" y="411.8" width="8.4" height="8.4" class="colp"/>
+<rect x="385.8" y="495.8" width="8.4" height="8.4" class="colp"/>
+<rect x="105.8" y="75.8" width="8.4" height="8.4" class="colp"/>
+<rect x="273.8" y="75.8" width="8.4" height="8.4" class="colp"/>
+<rect x="497.8" y="75.8" width="8.4" height="8.4" class="colp"/>
+<text x="216.39999999999998" y="651.1999999999999" class="rl" text-anchor="middle">KORIDOR</text>
+<text x="168.8" y="376.8" class="rl" text-anchor="middle">VOID TANGGA</text>
+<text x="194.0" y="232.32000000000002" class="rl" text-anchor="middle">LORONG UTARA</text>
+<text x="390.0" y="304.0" class="rl" text-anchor="middle">KAMAR 1</text>
+<text x="390.0" y="623.1999999999999" class="rl" text-anchor="middle">KAMAR 2</text>
+<text x="390.0" y="105.2" class="rl" text-anchor="middle">BALKON UTARA</text>
+<text x="194.0" y="710.0" class="rl" text-anchor="middle">BALKON SELATAN</text>
+<text x="524.4000000000001" y="360.0" class="ts2" text-anchor="middle" transform="rotate(90 524.4000000000001 360.0)">dag talang timur</text>
+<text x="132.4" y="154.39999999999998" class="ts2" text-anchor="start">dag lorong (di atas)</text>
+<text x="110.0" y="58.0" class="tb" text-anchor="middle">x 0</text>
+<line x1="110.0" y1="64.0" x2="110.0" y2="76.0" class="axis"/>
+<text x="278.0" y="58.0" class="tb" text-anchor="middle">x 3</text>
+<line x1="278.0" y1="64.0" x2="278.0" y2="76.0" class="axis"/>
+<text x="390.0" y="58.0" class="tb" text-anchor="middle">x 5</text>
+<line x1="390.0" y1="64.0" x2="390.0" y2="76.0" class="axis"/>
+<text x="502.0" y="58.0" class="tb" text-anchor="middle">x 7</text>
+<line x1="502.0" y1="64.0" x2="502.0" y2="76.0" class="axis"/>
+<text x="96.0" y="84.0" class="tb" text-anchor="end">y 0</text>
+<line x1="100.0" y1="80.0" x2="108.0" y2="80.0" class="axis"/>
+<text x="96.0" y="196.0" class="tb" text-anchor="end">y 2</text>
+<line x1="100.0" y1="192.0" x2="108.0" y2="192.0" class="axis"/>
+<text x="96.0" y="252.0" class="tb" text-anchor="end">y 3</text>
+<line x1="100.0" y1="248.0" x2="108.0" y2="248.0" class="axis"/>
+<text x="96.0" y="420.0" class="tb" text-anchor="end">y 6</text>
+<line x1="100.0" y1="416.0" x2="108.0" y2="416.0" class="axis"/>
+<text x="96.0" y="504.0" class="tb" text-anchor="end">y 7,5</text>
+<line x1="100.0" y1="500.0" x2="108.0" y2="500.0" class="axis"/>
+<text x="96.0" y="672.0" class="tb" text-anchor="end">y 10,5</text>
+<line x1="100.0" y1="668.0" x2="108.0" y2="668.0" class="axis"/>
+<text x="586.8" y="58.0" class="tz" text-anchor="end">UTARA ↑</text>
+<text x="50.0" y="778.8000000000001" class="tz">← BARAT (jalan)</text>
+<circle cx="194.0" cy="189.2" r="28.0" class="tandon"/>
+<text x="194.0" y="190.88" class="tz" text-anchor="middle">TANDON</text>
+<text x="194.0" y="203.20000000000002" class="ts2" text-anchor="middle">600–800 L</text>
+<rect x="236.0" y="166.8" width="30.800000000000004" height="22.400000000000002" class="boost"/>
+<text x="251.12" y="181.36" class="tagb" text-anchor="middle">BP</text>
+<polyline points="116.72,393.59999999999997 116.72,200.39999999999998 166.0,200.39999999999998" class="pw"/>
+<circle cx="116.72" cy="393.59999999999997" r="5" class="rise"/>
+<text x="125.72" y="397.59999999999997" class="tblue">naik dari pompa sumur (1")</text>
+<polyline points="219.2,178.0 236.0,178.0" class="pw"/>
+<polyline points="266.79999999999995,178.0 273.52,178.0 273.52,426.08 388.88,426.08" class="pwa"/>
+<text x="267.52" y="298.4" class="tblue" text-anchor="end">pipa utama ¾" di atas plafon</text>
+<polyline points="273.52,217.20000000000002 127.92,217.20000000000002 127.92,343.2" class="pw"/>
+<circle cx="127.92" cy="343.2" r="5" class="down"/>
+<text x="135.2" y="347.12" class="tblue">turun ke lt. 1</text>
+<text x="286.4" y="407.59999999999997" class="tblue">turun di dinding antar KM ↓</text>
+<circle cx="524.4000000000001" cy="458.0" r="7" class="rain"/>
+<text x="535.4000000000001" y="462.0" class="tteal">PH 3"</text>
+<circle cx="110.0" cy="539.1999999999999" r="7" class="rain"/>
+<text x="99.0" y="543.1999999999999" class="tteal" text-anchor="end">PH 3"</text>
+<circle cx="118.4" cy="147.2" r="6" class="rain"/>
+<text x="100.0" y="151.2" class="tteal" text-anchor="end">outlet 2"</text>
+<rect x="123.6" y="88.0" width="12" height="12" class="fdr"/>
+<text x="139.6" y="98.0" class="tteal">FD balkon (opsi)</text>
+<text x="523.28" y="407.59999999999997" class="tgrey" text-anchor="start">vent 1½"</text>
+<rect x="275.20000000000005" y="413.2" width="235.20000000000002" height="92.39999999999999" class="callout"/>
+<text x="510.40000000000003" y="519.5999999999999" class="tz" text-anchor="end">detail di bawah</text>
+<circle cx="388.88" cy="426.08" r="5" class="down"/>
+<polyline points="387.2,427.2 387.2,469.2" class="pw"/>
+<polyline points="387.2,422.72 331.20000000000005,422.72" class="pw"/>
+<polyline points="387.2,469.2 387.2,493.28 336.79999999999995,493.28" class="pw"/>
+<polyline points="392.8,422.72 479.59999999999997,422.72" class="pw"/>
+<polyline points="392.8,427.2 392.8,478.72" class="pw"/>
+<polyline points="383.28,478.72 383.28,469.2" class="ph"/>
+<polyline points="378.8,488.8 378.8,491.03999999999996 336.79999999999995,491.03999999999996" class="ph"/>
+<polyline points="450.48,427.2 396.72,427.2 396.72,478.72" class="ph"/>
+<polyline points="463.92,427.2 479.59999999999997,427.2" class="ph"/>
+<rect x="372.64000000000004" y="479.84" width="14.56" height="8.96" rx="3" class="wh"/>
+<text x="379.92" y="487.82" class="tagr" text-anchor="middle">WH</text>
+<rect x="449.92" y="422.71999999999997" width="14.56" height="8.96" rx="3" class="wh"/>
+<text x="457.2" y="430.7" class="tagr" text-anchor="middle">WH</text>
+<rect x="350.79999999999995" y="438.40000000000003" width="34.72" height="54.879999999999995" class="shz"/>
+<rect x="454.40000000000003" y="420.48" width="43.120000000000005" height="53.199999999999996" class="shz"/>
+<polyline points="336.79999999999995,486.0 367.59999999999997,486.0 367.59999999999997,470.88" class="pk"/>
+<polyline points="404.0,478.72 476.8,478.72 476.8,454.08" class="pk"/>
+<polyline points="415.2,432.8 415.2,418.8 521.5999999999999,418.8" class="pv"/>
+<rect x="320.56000000000006" y="420.48" width="21.28" height="8.96" rx="2" class="fx"/><ellipse cx="331.20000000000005" cy="441.76" rx="10.08" ry="12.32" class="fx"/>
+<rect x="324.19999999999993" y="477.6" width="25.2" height="16.8" rx="5" class="fx"/>
+<circle cx="384.40000000000003" cy="469.2" r="5" class="fx"/><circle cx="384.40000000000003" cy="469.2" r="2" class="fxd"/>
+<rect x="362.59999999999997" y="461.40000000000003" width="10" height="10" class="fdr"/><line x1="362.59999999999997" y1="466.40000000000003" x2="372.59999999999997" y2="466.40000000000003" class="fdl"/>
+<rect x="404.56" y="420.48" width="21.28" height="8.96" rx="2" class="fx"/><ellipse cx="415.2" cy="441.76" rx="10.08" ry="12.32" class="fx"/>
+<rect x="395.6" y="466.12" width="16.8" height="25.2" rx="5" class="fx"/>
+<circle cx="479.59999999999997" cy="422.72" r="5" class="fx"/><circle cx="479.59999999999997" cy="422.72" r="2" class="fxd"/>
+<rect x="471.8" y="444.59999999999997" width="10" height="10" class="fdr"/><line x1="471.8" y1="449.59999999999997" x2="481.8" y2="449.59999999999997" class="fdl"/>
+<circle cx="331.20000000000005" cy="441.76" r="9" class="stub"/>
+<circle cx="367.59999999999997" cy="466.40000000000003" r="9" class="stub"/>
+<circle cx="415.2" cy="441.76" r="9" class="stub"/>
+<circle cx="476.8" cy="449.59999999999997" r="9" class="stub"/></svg></div>
+<ul class="legend">
+<li><span class="ln" style="border-color:var(--blue)"></span>air bersih</li>
+<li><span class="ln" style="border-color:var(--blue);border-top-style:dashed"></span>air bersih di atas plafon</li>
+<li><span class="ln" style="border-color:var(--red);border-top-style:dashed"></span>air panas (disiapkan)</li>
+<li><span class="ln" style="border-color:var(--brown)"></span>buangan wastafel ke floor drain</li>
+<li><span class="ln" style="border-color:var(--grey);border-top-style:dotted"></span>vent</li>
+<li><span class="ln" style="border-color:var(--teal)"></span>air hujan (PH)</li>
+</ul>
+<p class="cap">Lingkaran coklat putus = pipa yang sudah tertanam di dak. Letak pastinya dicek saat survei; posisi kloset, shower, dan wastafel menyesuaikan pipa tersebut. BP = pompa booster di dag lorong. Lingkaran biru penuh = pipa naik, lingkaran biru kosong = pipa turun.</p>
+</figure>
+<figure class="fig"><div class="svgwrap wide"><svg viewBox="85.0 91.0 770.0 420.0" role="img" aria-label="Detail kamar mandi lantai 2" xmlns="http://www.w3.org/2000/svg"><rect x="-300.0" y="-700.0" width="980.0" height="280.0" class="zo"/>
+<rect x="120.0" y="-420.0" width="560.0" height="140.0" class="zo"/>
+<rect x="-300.0" y="770.0" width="420.0" height="182.0" class="zo"/>
+<rect x="-300.0" y="-420.0" width="420.0" height="1190.0" class="zi"/>
+<rect x="120.0" y="-280.0" width="560.0" height="1050.0" class="zi"/>
+<rect x="120.0" y="140.0" width="560.0" height="210.0" class="zk"/>
+<rect x="-286.0" y="-266.0" width="266.0" height="476.0" class="void"/>
+<rect x="680.0" y="-280.0" width="112.0" height="1050.0" class="slab"/>
+<rect x="-300.0" y="-504.0" width="420.0" height="224.0" class="above"/>
+<line x1="-300.0" y1="-420.0" x2="-300.0" y2="770.0" class="wall"/>
+<line x1="-300.0" y1="-420.0" x2="-27.0" y2="-420.0" class="wall"/>
+<line x1="99.0" y1="-420.0" x2="120.0" y2="-420.0" class="wall"/>
+<line x1="120.0" y1="-420.0" x2="120.0" y2="-280.0" class="wall"/>
+<line x1="120.0" y1="-280.0" x2="680.0" y2="-280.0" class="wall"/>
+<line x1="680.0" y1="-280.0" x2="680.0" y2="770.0" class="wall"/>
+<line x1="-300.0" y1="770.0" x2="-48.0" y2="770.0" class="wall"/>
+<line x1="78.0" y1="770.0" x2="680.0" y2="770.0" class="wall"/>
+<line x1="120.0" y1="-280.0" x2="120.0" y2="-7.0" class="wall"/>
+<line x1="120.0" y1="119.0" x2="120.0" y2="189.0" class="wall"/>
+<line x1="120.0" y1="301.0" x2="120.0" y2="399.0" class="wall"/>
+<line x1="120.0" y1="525.0" x2="120.0" y2="770.0" class="wall"/>
+<line x1="120.0" y1="140.0" x2="680.0" y2="140.0" class="wall"/>
+<line x1="120.0" y1="350.0" x2="477.0" y2="350.0" class="wall"/>
+<line x1="589.0" y1="350.0" x2="680.0" y2="350.0" class="wall"/>
+<line x1="400.0" y1="140.0" x2="400.0" y2="350.0" class="wall"/>
+<line x1="-27.0" y1="-420.0" x2="99.0" y2="-420.0" class="door"/>
+<line x1="-48.0" y1="770.0" x2="78.0" y2="770.0" class="door"/>
+<line x1="120.0" y1="-7.0" x2="120.0" y2="119.0" class="door"/>
+<line x1="120.0" y1="189.0" x2="120.0" y2="301.0" class="door"/>
+<line x1="120.0" y1="399.0" x2="120.0" y2="525.0" class="door"/>
+<line x1="477.0" y1="350.0" x2="589.0" y2="350.0" class="door"/>
+<line x1="120.0" y1="301.0" x2="232.0" y2="301.0" class="leaf"/><path d="M120.0 189.0 A112.0 112.0 0 0 1 232.0 301.0" class="swing"/>
+<line x1="589.0" y1="350.0" x2="589.0" y2="462.0" class="leaf"/><path d="M477.0 350.0 A112.0 112.0 0 0 0 589.0 462.0" class="swing"/>
+<line x1="-20.0" y1="-266.0" x2="-20.0" y2="210.0" class="rail"/>
+<polyline points="-300.0,-420.0 -300.0,-700.0 680.0,-700.0 680.0,-280.0" class="rail"/>
+<polyline points="-300.0,770.0 -300.0,952.0 120.0,952.0 120.0,770.0" class="rail"/>
+<rect x="-305.6" y="-425.6" width="11.2" height="11.2" class="col"/>
+<rect x="114.4" y="-425.6" width="11.2" height="11.2" class="col"/>
+<rect x="-305.6" y="-285.6" width="11.2" height="11.2" class="col"/>
+<rect x="114.4" y="-285.6" width="11.2" height="11.2" class="col"/>
+<rect x="674.4" y="-285.6" width="11.2" height="11.2" class="col"/>
+<rect x="-305.6" y="344.4" width="11.2" height="11.2" class="col"/>
+<rect x="114.4" y="344.4" width="11.2" height="11.2" class="col"/>
+<rect x="674.4" y="344.4" width="11.2" height="11.2" class="col"/>
+<rect x="-305.6" y="764.4" width="11.2" height="11.2" class="col"/>
+<rect x="114.4" y="764.4" width="11.2" height="11.2" class="col"/>
+<rect x="674.4" y="764.4" width="11.2" height="11.2" class="col"/>
+<rect x="-304.2" y="135.8" width="8.4" height="8.4" class="colp"/>
+<rect x="115.8" y="135.8" width="8.4" height="8.4" class="colp"/>
+<rect x="395.8" y="135.8" width="8.4" height="8.4" class="colp"/>
+<rect x="675.8" y="135.8" width="8.4" height="8.4" class="colp"/>
+<rect x="395.8" y="345.8" width="8.4" height="8.4" class="colp"/>
+<rect x="-304.2" y="-704.2" width="8.4" height="8.4" class="colp"/>
+<rect x="115.8" y="-704.2" width="8.4" height="8.4" class="colp"/>
+<rect x="675.8" y="-704.2" width="8.4" height="8.4" class="colp"/>
+<text x="-34.0" y="728.0" class="rl" text-anchor="middle">KORIDOR</text>
+<text x="-153.0" y="42.0" class="rl" text-anchor="middle">VOID TANGGA</text>
+<text x="-90.0" y="-319.2" class="rl" text-anchor="middle">LORONG UTARA</text>
+<text x="400.0" y="-140.0" class="rl" text-anchor="middle">KAMAR 1</text>
+<text x="400.0" y="658.0" class="rl" text-anchor="middle">KAMAR 2</text>
+<text x="400.0" y="-637.0" class="rl" text-anchor="middle">BALKON UTARA</text>
+<text x="-90.0" y="875.0" class="rl" text-anchor="middle">BALKON SELATAN</text>
+<text x="736.0" y="0.0" class="ts2" text-anchor="middle" transform="rotate(90 736.0 0.0)">dag talang timur</text>
+<text x="-244.0" y="-508.0" class="ts2" text-anchor="start">dag lorong (di atas)</text>
+<text x="-300.0" y="-722.0" class="tb" text-anchor="middle">x 0</text>
+<line x1="-300.0" y1="-716.0" x2="-300.0" y2="-704.0" class="axis"/>
+<text x="120.0" y="-722.0" class="tb" text-anchor="middle">x 3</text>
+<line x1="120.0" y1="-716.0" x2="120.0" y2="-704.0" class="axis"/>
+<text x="400.0" y="-722.0" class="tb" text-anchor="middle">x 5</text>
+<line x1="400.0" y1="-716.0" x2="400.0" y2="-704.0" class="axis"/>
+<text x="680.0" y="-722.0" class="tb" text-anchor="middle">x 7</text>
+<line x1="680.0" y1="-716.0" x2="680.0" y2="-704.0" class="axis"/>
+<text x="-314.0" y="-696.0" class="tb" text-anchor="end">y 0</text>
+<line x1="-310.0" y1="-700.0" x2="-302.0" y2="-700.0" class="axis"/>
+<text x="-314.0" y="-416.0" class="tb" text-anchor="end">y 2</text>
+<line x1="-310.0" y1="-420.0" x2="-302.0" y2="-420.0" class="axis"/>
+<text x="-314.0" y="-276.0" class="tb" text-anchor="end">y 3</text>
+<line x1="-310.0" y1="-280.0" x2="-302.0" y2="-280.0" class="axis"/>
+<text x="-314.0" y="144.0" class="tb" text-anchor="end">y 6</text>
+<line x1="-310.0" y1="140.0" x2="-302.0" y2="140.0" class="axis"/>
+<text x="-314.0" y="354.0" class="tb" text-anchor="end">y 7,5</text>
+<line x1="-310.0" y1="350.0" x2="-302.0" y2="350.0" class="axis"/>
+<text x="-314.0" y="774.0" class="tb" text-anchor="end">y 10,5</text>
+<line x1="-310.0" y1="770.0" x2="-302.0" y2="770.0" class="axis"/>
+<text x="832.0" y="-722.0" class="tz" text-anchor="end">UTARA ↑</text>
+<text x="-360.0" y="990.0" class="tz">← BARAT (jalan)</text>
+<circle cx="397.20000000000005" cy="165.19999999999993" r="5" class="down"/>
+<polyline points="393.0,168.0 393.0,273.0" class="pw"/>
+<polyline points="393.0,156.80000000000007 253.0,156.80000000000007" class="pw"/>
+<polyline points="393.0,273.0 393.0,333.20000000000005 267.0,333.20000000000005" class="pw"/>
+<polyline points="407.0,156.80000000000007 624.0,156.80000000000007" class="pw"/>
+<polyline points="407.0,168.0 407.0,296.80000000000007" class="pw"/>
+<polyline points="383.19999999999993,296.80000000000007 383.19999999999993,273.0" class="ph"/>
+<polyline points="372.0,322.0 372.0,327.5999999999999 267.0,327.5999999999999" class="ph"/>
+<polyline points="551.2,168.0 416.80000000000007,168.0 416.80000000000007,296.80000000000007" class="ph"/>
+<polyline points="584.8000000000001,168.0 624.0,168.0" class="ph"/>
+<rect x="356.6000000000001" y="299.59999999999997" width="36.4" height="22.400000000000002" rx="3" class="wh"/>
+<text x="374.80000000000007" y="314.29999999999995" class="tagr" text-anchor="middle">WH</text>
+<rect x="549.8" y="156.8" width="36.4" height="22.400000000000002" rx="3" class="wh"/>
+<text x="568.0" y="171.5" class="tagr" text-anchor="middle">WH</text>
+<rect x="302.0" y="196.0" width="86.8" height="137.2" class="shz"/>
+<rect x="561.0" y="151.20000000000005" width="107.8" height="133.0" class="shz"/>
+<polyline points="267.0,315.0 344.0,315.0 344.0,277.20000000000005" class="pk"/>
+<polyline points="435.0,296.80000000000007 617.0,296.80000000000007 617.0,235.19999999999993" class="pk"/>
+<polyline points="463.0,182.0 463.0,147.0 729.0,147.0" class="pv"/>
+<rect x="226.4" y="151.20000000000005" width="53.2" height="22.400000000000002" rx="2" class="fx"/><ellipse cx="253.0" cy="204.39999999999998" rx="25.2" ry="30.8" class="fx"/>
+<rect x="235.5" y="294.0" width="63.0" height="42.0" rx="5" class="fx"/>
+<circle cx="386.0" cy="273.0" r="9.8" class="fx"/><circle cx="386.0" cy="273.0" r="2" class="fxd"/>
+<rect x="333.5" y="255.5" width="21.0" height="21.0" class="fdr"/><line x1="333.5" y1="266.0" x2="354.5" y2="266.0" class="fdl"/>
+<rect x="436.4" y="151.20000000000005" width="53.2" height="22.400000000000002" rx="2" class="fx"/><ellipse cx="463.0" cy="204.39999999999998" rx="25.2" ry="30.8" class="fx"/>
+<rect x="414.0" y="265.30000000000007" width="42.0" height="63.0" rx="5" class="fx"/>
+<circle cx="624.0" cy="156.80000000000007" r="9.8" class="fx"/><circle cx="624.0" cy="156.80000000000007" r="2" class="fxd"/>
+<rect x="606.5" y="213.5" width="21.0" height="21.0" class="fdr"/><line x1="606.5" y1="224.0" x2="627.5" y2="224.0" class="fdl"/>
+<circle cx="253.0" cy="204.39999999999998" r="18.2" class="stub"/>
+<circle cx="344.0" cy="266.0" r="18.2" class="stub"/>
+<circle cx="463.0" cy="204.39999999999998" r="18.2" class="stub"/>
+<circle cx="617.0" cy="224.0" r="18.2" class="stub"/>
+<text x="253.0" y="259.0" class="tdet" text-anchor="middle">kloset</text>
+<text x="267.0" y="284.20000000000005" class="tdet" text-anchor="middle">wastafel</text>
+<text x="344.0" y="186.20000000000005" class="tdet" text-anchor="middle">shower</text>
+<text x="484.0" y="254.80000000000007" class="tdet" text-anchor="middle">kloset</text>
+<text x="463.0" y="322.0" class="tdet" text-anchor="start">wastafel</text>
+<text x="617.0" y="305.19999999999993" class="tdet" text-anchor="middle">shower</text>
+<text x="346.80000000000007" y="292.6" class="tdet" text-anchor="middle">FD</text>
+<text x="645.0" y="232.39999999999998" class="tdet" text-anchor="start">FD</text>
+<text x="204.0" y="126.0" class="rl" text-anchor="middle">KM BARAT</text>
+<text x="568.0" y="126.0" class="rl" text-anchor="middle">KM TIMUR</text>
+<text x="176.0" y="399.0" class="ts2" text-anchor="middle">P3 dari koridor</text>
+<text x="533.0" y="483.0" class="ts2" text-anchor="middle">P4 usul buka keluar</text>
+<text x="696.8000000000001" y="137.20000000000005" class="tgrey">vent → dag talang</text>
+<text x="400.0" y="109.20000000000005" class="tblue" text-anchor="middle">pipa turun</text></svg></div>
+<p class="cap"><b>Detail kamar mandi.</b> Pintu KM timur (P4) diusulkan membuka keluar ke kamar 2 supaya tidak menyapu area shower. Kepala shower KM timur di dinding utara karena dinding timur dipakai ventilasi V1. Buangan wastafel 1¼" lewat screed dan masuk ke jalur floor drain sebelum lubang dak.</p>
+</figure></section>
+
+<section id="skematik"><h2>2. Skematik air bersih</h2>
+<p class="sub">Tandon hanya sekitar 1,5 m di atas kepala shower, jadi tekanan gravitasi lemah. Booster dipasang dengan jalur by-pass supaya air tetap mengalir saat pompa mati atau listrik padam.</p>
+<figure class="fig"><div class="svgwrap wide"><svg viewBox="0 0 760 380" role="img" aria-label="Skematik air bersih lantai 2" xmlns="http://www.w3.org/2000/svg"><line x1="40" y1="330" x2="740" y2="330" class="lvl"/>
+<text x="738" y="325" class="ts2" text-anchor="end">±0,00 lantai lt. 2</text>
+<line x1="40" y1="210" x2="740" y2="210" class="lvl"/>
+<text x="738" y="205" class="ts2" text-anchor="end">+2,00 kepala shower</text>
+<line x1="40" y1="120" x2="740" y2="120" class="lvl"/>
+<text x="738" y="115" class="ts2" text-anchor="end">+3,20 plafon</text>
+<line x1="40" y1="70" x2="740" y2="70" class="lvl"/>
+<text x="738" y="65" class="ts2" text-anchor="end">+3,50 dag lorong</text>
+<rect x="60" y="10" width="80" height="58" rx="10" class="tandonS"/>
+<text x="100" y="36" class="tz" text-anchor="middle">TANDON</text>
+<text x="100" y="52" class="ts2" text-anchor="middle">±1,5 m di atas shower</text>
+<polyline points="70,368 70,80 75,62" class="pwS"/>
+<text x="76" y="360" class="tblue">dari pompa sumur 1"</text>
+<polyline points="140,58 170,58" class="pwS"/>
+<circle cx="170" cy="58" r="5" class="vlv"/><text x="170" y="48" class="tags" text-anchor="middle">SK</text>
+<polyline points="175,58 205,58 205,85" class="pwS"/>
+<polyline points="205,85 205,368" class="pwS" stroke-dasharray="6 4"/>
+<circle cx="205" cy="300" r="5" class="vlv"/><text x="212" y="304" class="tags">SK ke lt. 1 (nanti, gravitasi)</text>
+<polyline points="205,85 250,85" class="pwS"/>
+<polyline points="250,85 250,40 280,40" class="pwS"/>
+<circle cx="268" cy="40" r="5" class="vlv"/>
+<rect x="282" y="26" width="56" height="28" rx="4" class="boostS"/><text x="310" y="45" class="tagb" text-anchor="middle">BOOSTER</text>
+<polyline points="338,40 380,40 380,85" class="pwS"/><circle cx="352" cy="40" r="5" class="vlv"/>
+<polyline points="250,85 380,85" class="pwS"/>
+<path d="M308 79 l10 6 l-10 6 z" class="chk"/><text x="315" y="102" class="tags" text-anchor="middle">by-pass + check valve</text>
+<polyline points="380,85 380,112 600,112 600,140" class="pwS"/>
+<text x="490" y="106" class="tblue" text-anchor="middle">pipa utama ¾" di atas plafon</text>
+<polyline points="600,140 600,300" class="pwS"/>
+<text x="606" y="160" class="tblue">drop di dinding antar KM</text>
+<polyline points="600,210 520,210" class="pwS"/><polyline points="600,210 680,210" class="pwS"/>
+<polyline points="600,255 520,255" class="pwS"/><polyline points="600,255 680,255" class="pwS"/>
+<polyline points="600,305 520,305" class="pwS"/><polyline points="600,305 680,305" class="pwS"/>
+<text x="520" y="200" class="tags" text-anchor="middle">KM barat</text><text x="680" y="200" class="tags" text-anchor="middle">KM timur</text>
+<circle cx="520" cy="210" r="4" class="fxS"/><circle cx="680" cy="210" r="4" class="fxS"/>
+<circle cx="520" cy="255" r="4" class="fxS"/><circle cx="680" cy="255" r="4" class="fxS"/>
+<circle cx="520" cy="305" r="4" class="fxS"/><circle cx="680" cy="305" r="4" class="fxS"/>
+<text x="512" y="214" class="ts2" text-anchor="end">shower</text><text x="512" y="259" class="ts2" text-anchor="end">wastafel</text><text x="512" y="309" class="ts2" text-anchor="end">kloset</text>
+<rect x="430" y="180" width="38" height="22" rx="4" class="whS"/><text x="449" y="195" class="tagr" text-anchor="middle">WH</text>
+<polyline points="468,191 520,191 520,206" class="phS"/>
+<text x="430" y="172" class="tred">jalur panas PPR (disiapkan)</text></svg></div>
+<p class="cap">SK = stop kran. Jalur ke lantai 1 diambil sebelum booster, jadi lantai 1 tetap gravitasi. Booster jenis otomatis (flow switch) ±125 W cukup untuk 2 KM.</p>
+</figure></section>
+
+<section id="listrik"><h2>3. Denah listrik</h2>
+<p class="sub">Panel cabang SP-2 di koridor dekat ujung void, diberi makan dari panel utama lantai 1 lewat dinding void tangga. Koridor sisi barat disiapkan sebagai area kerja: kipas, stop kontak, dan titik data. Kamar dirancang tanpa AC; stop kontak AC dan jalur pipanya disiapkan, unit outdoor nanti duduk di dag talang timur.</p>
+<figure class="fig"><div class="svgwrap"><svg viewBox="0 0 666 790" role="img" aria-label="Denah elektrikal lantai 2" xmlns="http://www.w3.org/2000/svg"><rect x="110.0" y="80.0" width="392.0" height="112.0" class="zo"/>
+<rect x="278.0" y="192.0" width="224.0" height="56.0" class="zo"/>
+<rect x="110.0" y="668.0" width="168.0" height="72.8" class="zo"/>
+<rect x="110.0" y="192.0" width="168.0" height="476.0" class="zi"/>
+<rect x="278.0" y="248.0" width="224.0" height="420.0" class="zi"/>
+<rect x="278.0" y="416.0" width="224.0" height="84.0" class="zk"/>
+<rect x="115.6" y="253.6" width="106.39999999999999" height="190.4" class="void"/>
+<rect x="502.0" y="248.0" width="44.800000000000004" height="420.0" class="slab"/>
+<rect x="110.0" y="158.39999999999998" width="168.0" height="89.60000000000001" class="above"/>
+<line x1="110.0" y1="192.0" x2="110.0" y2="668.0" class="wall"/>
+<line x1="110.0" y1="192.0" x2="219.2" y2="192.0" class="wall"/>
+<line x1="269.6" y1="192.0" x2="278.0" y2="192.0" class="wall"/>
+<line x1="278.0" y1="192.0" x2="278.0" y2="248.0" class="wall"/>
+<line x1="278.0" y1="248.0" x2="502.0" y2="248.0" class="wall"/>
+<line x1="502.0" y1="248.0" x2="502.0" y2="668.0" class="wall"/>
+<line x1="110.0" y1="668.0" x2="210.8" y2="668.0" class="wall"/>
+<line x1="261.20000000000005" y1="668.0" x2="502.0" y2="668.0" class="wall"/>
+<line x1="278.0" y1="248.0" x2="278.0" y2="357.2" class="wall"/>
+<line x1="278.0" y1="407.59999999999997" x2="278.0" y2="435.59999999999997" class="wall"/>
+<line x1="278.0" y1="480.40000000000003" x2="278.0" y2="519.5999999999999" class="wall"/>
+<line x1="278.0" y1="570.0" x2="278.0" y2="668.0" class="wall"/>
+<line x1="278.0" y1="416.0" x2="502.0" y2="416.0" class="wall"/>
+<line x1="278.0" y1="500.0" x2="420.8" y2="500.0" class="wall"/>
+<line x1="465.59999999999997" y1="500.0" x2="502.0" y2="500.0" class="wall"/>
+<line x1="390.0" y1="416.0" x2="390.0" y2="500.0" class="wall"/>
+<line x1="219.2" y1="192.0" x2="269.6" y2="192.0" class="door"/>
+<line x1="210.8" y1="668.0" x2="261.20000000000005" y2="668.0" class="door"/>
+<line x1="278.0" y1="357.2" x2="278.0" y2="407.59999999999997" class="door"/>
+<line x1="278.0" y1="435.59999999999997" x2="278.0" y2="480.40000000000003" class="door"/>
+<line x1="278.0" y1="519.5999999999999" x2="278.0" y2="570.0" class="door"/>
+<line x1="420.8" y1="500.0" x2="465.59999999999997" y2="500.0" class="door"/>
+<line x1="278.0" y1="480.40000000000003" x2="322.79999999999995" y2="480.40000000000003" class="leaf"/><path d="M278.0 435.59999999999997 A44.800000000000004 44.800000000000004 0 0 1 322.79999999999995 480.40000000000003" class="swing"/>
+<line x1="465.59999999999997" y1="500.0" x2="465.59999999999997" y2="544.8000000000001" class="leaf"/><path d="M420.8 500.0 A44.800000000000004 44.800000000000004 0 0 0 465.59999999999997 544.8000000000001" class="swing"/>
+<line x1="222.0" y1="253.6" x2="222.0" y2="444.0" class="rail"/>
+<polyline points="110.0,192.0 110.0,80.0 502.0,80.0 502.0,248.0" class="rail"/>
+<polyline points="110.0,668.0 110.0,740.8000000000001 278.0,740.8000000000001 278.0,668.0" class="rail"/>
+<rect x="104.4" y="186.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="186.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="105.8" y="411.8" width="8.4" height="8.4" class="colp"/>
+<rect x="273.8" y="411.8" width="8.4" height="8.4" class="colp"/>
+<rect x="385.8" y="411.8" width="8.4" height="8.4" class="colp"/>
+<rect x="497.8" y="411.8" width="8.4" height="8.4" class="colp"/>
+<rect x="385.8" y="495.8" width="8.4" height="8.4" class="colp"/>
+<rect x="105.8" y="75.8" width="8.4" height="8.4" class="colp"/>
+<rect x="273.8" y="75.8" width="8.4" height="8.4" class="colp"/>
+<rect x="497.8" y="75.8" width="8.4" height="8.4" class="colp"/>
+<text x="216.39999999999998" y="651.1999999999999" class="rl" text-anchor="middle">KORIDOR</text>
+<text x="168.8" y="376.8" class="rl" text-anchor="middle">VOID TANGGA</text>
+<text x="194.0" y="232.32000000000002" class="rl" text-anchor="middle">LORONG UTARA</text>
+<text x="390.0" y="304.0" class="rl" text-anchor="middle">KAMAR 1</text>
+<text x="390.0" y="623.1999999999999" class="rl" text-anchor="middle">KAMAR 2</text>
+<text x="390.0" y="105.2" class="rl" text-anchor="middle">BALKON UTARA</text>
+<text x="194.0" y="710.0" class="rl" text-anchor="middle">BALKON SELATAN</text>
+<text x="331.20000000000005" y="450.72" class="rl" text-anchor="middle">KM BARAT</text>
+<text x="448.8" y="450.72" class="rl" text-anchor="middle">KM TIMUR</text>
+<text x="524.4000000000001" y="360.0" class="ts2" text-anchor="middle" transform="rotate(90 524.4000000000001 360.0)">dag talang timur</text>
+<text x="132.4" y="154.39999999999998" class="ts2" text-anchor="start">dag lorong (di atas)</text>
+<text x="110.0" y="58.0" class="tb" text-anchor="middle">x 0</text>
+<line x1="110.0" y1="64.0" x2="110.0" y2="76.0" class="axis"/>
+<text x="278.0" y="58.0" class="tb" text-anchor="middle">x 3</text>
+<line x1="278.0" y1="64.0" x2="278.0" y2="76.0" class="axis"/>
+<text x="390.0" y="58.0" class="tb" text-anchor="middle">x 5</text>
+<line x1="390.0" y1="64.0" x2="390.0" y2="76.0" class="axis"/>
+<text x="502.0" y="58.0" class="tb" text-anchor="middle">x 7</text>
+<line x1="502.0" y1="64.0" x2="502.0" y2="76.0" class="axis"/>
+<text x="96.0" y="84.0" class="tb" text-anchor="end">y 0</text>
+<line x1="100.0" y1="80.0" x2="108.0" y2="80.0" class="axis"/>
+<text x="96.0" y="196.0" class="tb" text-anchor="end">y 2</text>
+<line x1="100.0" y1="192.0" x2="108.0" y2="192.0" class="axis"/>
+<text x="96.0" y="252.0" class="tb" text-anchor="end">y 3</text>
+<line x1="100.0" y1="248.0" x2="108.0" y2="248.0" class="axis"/>
+<text x="96.0" y="420.0" class="tb" text-anchor="end">y 6</text>
+<line x1="100.0" y1="416.0" x2="108.0" y2="416.0" class="axis"/>
+<text x="96.0" y="504.0" class="tb" text-anchor="end">y 7,5</text>
+<line x1="100.0" y1="500.0" x2="108.0" y2="500.0" class="axis"/>
+<text x="96.0" y="672.0" class="tb" text-anchor="end">y 10,5</text>
+<line x1="100.0" y1="668.0" x2="108.0" y2="668.0" class="axis"/>
+<text x="586.8" y="58.0" class="tz" text-anchor="end">UTARA ↑</text>
+<text x="50.0" y="778.8000000000001" class="tz">← BARAT (jalan)</text>
+<rect x="113.0" y="452.40000000000003" width="10" height="33.6" class="panel"/>
+<text x="127.0" y="472.0" class="tagp">SP-2</text>
+<polyline points="115.6,452.40000000000003 115.6,421.59999999999997" class="feed"/>
+<circle cx="194.0" cy="556.0" r="4" class="fan"/><ellipse cx="194.0" cy="543.0" rx="4.5" ry="10" class="fanb" transform="rotate(0 194.0 556.0)"/><ellipse cx="194.0" cy="543.0" rx="4.5" ry="10" class="fanb" transform="rotate(120 194.0 556.0)"/><ellipse cx="194.0" cy="543.0" rx="4.5" ry="10" class="fanb" transform="rotate(240 194.0 556.0)"/>
+<path d="M109.6 533.5999999999999 a6 6 0 0 1 12 0 z" class="sk"/><line x1="109.6" y1="533.5999999999999" x2="121.6" y2="533.5999999999999" class="skl"/>
+<path d="M109.6 570.0 a6 6 0 0 1 12 0 z" class="sk"/><line x1="109.6" y1="570.0" x2="121.6" y2="570.0" class="skl"/>
+<rect x="114.0" y="587.4" width="10" height="10" class="data"/>
+<text x="126.8" y="528.0" class="ts2">area kerja</text>
+<text x="122.32" y="435.59999999999997" class="tgrey">feeder dari panel lt. 1</text>
+<circle cx="194.0" cy="217.20000000000002" r="7" class="lmp"/><line x1="189.0" y1="212.20000000000002" x2="199.0" y2="222.20000000000002" class="lx"/><line x1="189.0" y1="222.20000000000002" x2="199.0" y2="212.20000000000002" class="lx"/>
+<circle cx="168.8" cy="337.59999999999997" r="7" class="lmp"/><line x1="163.8" y1="332.59999999999997" x2="173.8" y2="342.59999999999997" class="lx"/><line x1="163.8" y1="342.59999999999997" x2="173.8" y2="332.59999999999997" class="lx"/>
+<circle cx="194.0" cy="494.40000000000003" r="7" class="lmp"/><line x1="189.0" y1="489.40000000000003" x2="199.0" y2="499.40000000000003" class="lx"/><line x1="189.0" y1="499.40000000000003" x2="199.0" y2="489.40000000000003" class="lx"/>
+<circle cx="194.0" cy="617.6" r="7" class="lmp"/><line x1="189.0" y1="612.6" x2="199.0" y2="622.6" class="lx"/><line x1="189.0" y1="622.6" x2="199.0" y2="612.6" class="lx"/>
+<circle cx="345.20000000000005" cy="332.0" r="7" class="lmp"/><line x1="340.20000000000005" y1="327.0" x2="350.20000000000005" y2="337.0" class="lx"/><line x1="340.20000000000005" y1="337.0" x2="350.20000000000005" y2="327.0" class="lx"/>
+<circle cx="345.20000000000005" cy="584.0" r="7" class="lmp"/><line x1="340.20000000000005" y1="579.0" x2="350.20000000000005" y2="589.0" class="lx"/><line x1="340.20000000000005" y1="589.0" x2="350.20000000000005" y2="579.0" class="lx"/>
+<circle cx="331.20000000000005" cy="463.59999999999997" r="7" class="lmp"/><line x1="326.20000000000005" y1="458.59999999999997" x2="336.20000000000005" y2="468.59999999999997" class="lx"/><line x1="326.20000000000005" y1="468.59999999999997" x2="336.20000000000005" y2="458.59999999999997" class="lx"/>
+<circle cx="432.0" cy="458.0" r="7" class="lmp"/><line x1="427.0" y1="453.0" x2="437.0" y2="463.0" class="lx"/><line x1="427.0" y1="463.0" x2="437.0" y2="453.0" class="lx"/>
+<circle cx="238.79999999999998" cy="181.92000000000002" r="7" class="lmpo"/><line x1="233.79999999999998" y1="176.92000000000002" x2="243.79999999999998" y2="186.92000000000002" class="lx"/><line x1="233.79999999999998" y1="186.92000000000002" x2="243.79999999999998" y2="176.92000000000002" class="lx"/>
+<circle cx="390.0" cy="214.4" r="7" class="lmpo"/><line x1="385.0" y1="209.4" x2="395.0" y2="219.4" class="lx"/><line x1="385.0" y1="219.4" x2="395.0" y2="209.4" class="lx"/>
+<circle cx="166.0" cy="678.0799999999999" r="7" class="lmpo"/><line x1="161.0" y1="673.0799999999999" x2="171.0" y2="683.0799999999999" class="lx"/><line x1="161.0" y1="683.0799999999999" x2="171.0" y2="673.0799999999999" class="lx"/>
+<circle cx="412.40000000000003" cy="332.0" r="4" class="fan"/><ellipse cx="412.40000000000003" cy="319.0" rx="4.5" ry="10" class="fanb" transform="rotate(0 412.40000000000003 332.0)"/><ellipse cx="412.40000000000003" cy="319.0" rx="4.5" ry="10" class="fanb" transform="rotate(120 412.40000000000003 332.0)"/><ellipse cx="412.40000000000003" cy="319.0" rx="4.5" ry="10" class="fanb" transform="rotate(240 412.40000000000003 332.0)"/>
+<circle cx="412.40000000000003" cy="584.0" r="4" class="fan"/><ellipse cx="412.40000000000003" cy="571.0" rx="4.5" ry="10" class="fanb" transform="rotate(0 412.40000000000003 584.0)"/><ellipse cx="412.40000000000003" cy="571.0" rx="4.5" ry="10" class="fanb" transform="rotate(120 412.40000000000003 584.0)"/><ellipse cx="412.40000000000003" cy="571.0" rx="4.5" ry="10" class="fanb" transform="rotate(240 412.40000000000003 584.0)"/>
+<circle cx="120.08" cy="220.0" r="4.5" class="sw"/><text x="120.08" y="212.0" class="tags" text-anchor="middle">S2×2</text>
+<circle cx="211.92000000000002" cy="198.72" r="4.5" class="sw"/><text x="211.92000000000002" y="190.72" class="tags" text-anchor="middle">S</text>
+<circle cx="284.72" cy="346.0" r="4.5" class="sw"/><text x="284.72" y="338.0" class="tags" text-anchor="middle">S×2</text>
+<circle cx="284.72" cy="584.0" r="4.5" class="sw"/><text x="284.72" y="576.0" class="tags" text-anchor="middle">S×2</text>
+<circle cx="271.28" cy="488.8" r="4.5" class="sw"/><text x="271.28" y="480.8" class="tags" text-anchor="middle">S</text>
+<circle cx="474.0" cy="506.72" r="4.5" class="sw"/><text x="474.0" y="498.72" class="tags" text-anchor="middle">S</text>
+<circle cx="269.6" cy="273.20000000000005" r="4.5" class="sw"/><text x="269.6" y="265.20000000000005" class="tags" text-anchor="middle">S2</text>
+<circle cx="269.6" cy="661.2800000000001" r="4.5" class="sw"/><text x="269.6" y="653.2800000000001" class="tags" text-anchor="middle">S×3</text>
+<path d="M305.6 410.40000000000003 a6 6 0 0 1 12 0 z" class="sk"/><line x1="305.6" y1="410.40000000000003" x2="317.6" y2="410.40000000000003" class="skl"/>
+<path d="M462.40000000000003 410.40000000000003 a6 6 0 0 1 12 0 z" class="sk"/><line x1="462.40000000000003" y1="410.40000000000003" x2="474.40000000000003" y2="410.40000000000003" class="skl"/>
+<path d="M473.59999999999997 254.72 a6 6 0 0 1 12 0 z" class="sk"/><line x1="473.59999999999997" y1="254.72" x2="485.59999999999997" y2="254.72" class="skl"/>
+<path d="M300.0 506.72 a6 6 0 0 1 12 0 z" class="sk"/><line x1="300.0" y1="506.72" x2="312.0" y2="506.72" class="skl"/>
+<path d="M400.8 506.72 a6 6 0 0 1 12 0 z" class="sk"/><line x1="400.8" y1="506.72" x2="412.8" y2="506.72" class="skl"/>
+<path d="M462.40000000000003 661.2800000000001 a6 6 0 0 1 12 0 z" class="sk"/><line x1="462.40000000000003" y1="661.2800000000001" x2="474.40000000000003" y2="661.2800000000001" class="skl"/>
+<path d="M109.6 617.6 a6 6 0 0 1 12 0 z" class="sk"/><line x1="109.6" y1="617.6" x2="121.6" y2="617.6" class="skl"/>
+<path d="M434.40000000000003 241.28 a6 6 0 0 1 12 0 z" class="sko"/><line x1="434.40000000000003" y1="241.28" x2="446.40000000000003" y2="241.28" class="skl"/><text x="440.40000000000003" y="232.28" class="tags" text-anchor="middle">IP44</text>
+<path d="M260.79999999999995 164.0 a6 6 0 0 1 12 0 z" class="sko"/><line x1="260.79999999999995" y1="164.0" x2="272.79999999999995" y2="164.0" class="skl"/><text x="266.79999999999995" y="155.0" class="tags" text-anchor="middle">BP</text>
+<path d="M375.59999999999997 480.40000000000003 a6 6 0 0 1 12 0 z" class="skw"/><line x1="375.59999999999997" y1="480.40000000000003" x2="387.59999999999997" y2="480.40000000000003" class="skl"/><text x="381.59999999999997" y="493.40000000000003" class="tags" text-anchor="middle">WH</text>
+<path d="M451.2 427.2 a6 6 0 0 1 12 0 z" class="skw"/><line x1="451.2" y1="427.2" x2="463.2" y2="427.2" class="skl"/><text x="457.2" y="440.2" class="tags" text-anchor="middle">WH</text>
+<path d="M487.59999999999997 346.0 a6 6 0 0 1 12 0 z" class="ska"/><line x1="487.59999999999997" y1="346.0" x2="499.59999999999997" y2="346.0" class="skl"/><text x="493.59999999999997" y="359.0" class="tags" text-anchor="middle">AC</text>
+<path d="M487.59999999999997 606.4 a6 6 0 0 1 12 0 z" class="ska"/><line x1="487.59999999999997" y1="606.4" x2="499.59999999999997" y2="606.4" class="skl"/><text x="493.59999999999997" y="619.4" class="tags" text-anchor="middle">AC</text>
+<rect x="490.52" y="282.0" width="10" height="44" class="ac"/><text x="485.52" y="308.0" class="tagac" text-anchor="end">AC</text>
+<rect x="490.52" y="609.6" width="10" height="44" class="ac"/><text x="485.52" y="635.6" class="tagac" text-anchor="end">AC</text>
+<rect x="516.52" y="290.0" width="18" height="28" class="odu"/><circle cx="525.52" cy="304.0" r="6" class="odul"/>
+<rect x="516.52" y="617.6" width="18" height="28" class="odu"/><circle cx="525.52" cy="631.6" r="6" class="odul"/>
+<line x1="502.0" y1="304.0" x2="516.52" y2="304.0" class="acp"/>
+<line x1="502.0" y1="631.6" x2="516.52" y2="631.6" class="acp"/>
+<text x="525.52" y="278.79999999999995" class="tagac" text-anchor="middle">outdoor</text>
+<polyline points="177.2,178.0 124.0,178.0 124.0,393.59999999999997" class="ctl"/>
+<text x="128.48" y="407.59999999999997" class="tgrey">kontrol tandon → pompa</text></svg></div>
+<ul class="legend">
+<li>⊗ kuning = lampu dalam, lingkar kuning = lampu luar</li>
+<li>baling tiga = ceiling fan</li>
+<li>S = saklar, S2 = saklar 2 arah, ×2 = dua mata</li>
+<li>setengah lingkaran = stop kontak (biru AC, merah water heater, hijau luar)</li>
+<li>kotak putus biru = posisi AC indoor/outdoor</li>
+</ul>
+<p class="cap">Saklar lorong–tangga 2 arah berpasangan dengan saklar di kaki tangga lantai 1. Saklar KM barat dipasang di koridor, saklar KM timur di kamar 2 (sisi kering). Outdoor AC di dag talang memakai dudukan supaya aliran talang tidak terhalang.</p>
+</figure></section>
+
+<style>
+.tblwrap{background:var(--sheet);border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+th{font-family:"Archivo Narrow",sans-serif;font-weight:600;font-size:14px;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+h3{font-size:18px;font-weight:600;margin-top:10px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<section id="plumbing1"><h2>4. Denah plumbing lantai 1</h2>
+<p class="sub">Lantai 1 belum difinishing, jadi pipa air dan buangan sebaiknya ditanam sekarang, sebelum lantai diplester. Buangan dari KM lantai 2 turun di bawah dak, keluar lewat dinding timur, lalu turun dan menyusuri lorong timur ke halaman depan.</p>
+<figure class="fig"><div class="svgwrap"><svg viewBox="0 0 668 857" role="img" aria-label="Denah plumbing lantai 1" xmlns="http://www.w3.org/2000/svg"><rect x="110.0" y="668.0" width="392.0" height="145.6" class="zo"/>
+<rect x="502.0" y="80.0" width="56.0" height="588.0" class="zo"/>
+<rect x="110.0" y="80.0" width="392.0" height="588.0" class="zi"/>
+<rect x="110.0" y="248.0" width="112.0" height="84.0" class="zk"/>
+<rect x="418.0" y="80.0" width="84.0" height="168.0" class="zk"/>
+<rect x="112.8" y="250.79999999999998" width="106.39999999999999" height="246.40000000000003" class="void"/>
+<line x1="115.6" y1="348.24" x2="216.39999999999998" y2="348.24" class="door"/>
+<line x1="115.6" y1="364.48" x2="216.39999999999998" y2="364.48" class="door"/>
+<line x1="115.6" y1="380.72" x2="216.39999999999998" y2="380.72" class="door"/>
+<line x1="115.6" y1="396.96000000000004" x2="216.39999999999998" y2="396.96000000000004" class="door"/>
+<line x1="115.6" y1="413.2" x2="216.39999999999998" y2="413.2" class="door"/>
+<line x1="115.6" y1="429.44" x2="216.39999999999998" y2="429.44" class="door"/>
+<line x1="115.6" y1="445.67999999999995" x2="216.39999999999998" y2="445.67999999999995" class="door"/>
+<line x1="115.6" y1="461.92" x2="216.39999999999998" y2="461.92" class="door"/>
+<line x1="115.6" y1="478.15999999999997" x2="216.39999999999998" y2="478.15999999999997" class="door"/>
+<line x1="110.0" y1="80.0" x2="110.0" y2="668.0" class="wall"/>
+<line x1="110.0" y1="80.0" x2="502.0" y2="80.0" class="wall"/>
+<line x1="502.0" y1="248.0" x2="502.0" y2="427.2" class="wall"/>
+<line x1="502.0" y1="550.4000000000001" x2="502.0" y2="668.0" class="wall"/>
+<line x1="110.0" y1="668.0" x2="166.0" y2="668.0" class="wall"/>
+<line x1="216.39999999999998" y1="668.0" x2="502.0" y2="668.0" class="wall"/>
+<line x1="278.0" y1="80.0" x2="278.0" y2="248.0" class="wall"/>
+<line x1="418.0" y1="80.0" x2="418.0" y2="248.0" class="wall"/>
+<line x1="110.0" y1="248.0" x2="222.0" y2="248.0" class="wall"/>
+<line x1="278.0" y1="248.0" x2="328.4" y2="248.0" class="wall"/>
+<line x1="378.8" y1="248.0" x2="423.59999999999997" y2="248.0" class="wall"/>
+<line x1="462.8" y1="248.0" x2="502.0" y2="248.0" class="wall"/>
+<line x1="110.0" y1="332.0" x2="222.0" y2="332.0" class="wall"/>
+<line x1="222.0" y1="248.0" x2="222.0" y2="267.6" class="wall"/>
+<line x1="222.0" y1="312.40000000000003" x2="222.0" y2="337.59999999999997" class="wall"/>
+<line x1="222.0" y1="371.2" x2="222.0" y2="416.0" class="wall"/>
+<line x1="110.0" y1="500.0" x2="222.0" y2="500.0" class="wall"/>
+<line x1="278.0" y1="500.0" x2="278.0" y2="668.0" class="wall"/>
+<line x1="502.0" y1="80.0" x2="502.0" y2="248.0" class="rail"/>
+<line x1="558.0" y1="80.0" x2="558.0" y2="668.0" class="fence"/>
+<line x1="502.0" y1="427.2" x2="502.0" y2="550.4000000000001" class="door"/>
+<rect x="463.92" y="252.48000000000002" width="33.6" height="112.0" class="counter"/>
+<rect x="104.4" y="74.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="74.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="74.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="326.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="326.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="326.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<text x="194.0" y="147.2" class="rl" text-anchor="middle">RUANG DOA</text>
+<text x="348.0" y="147.2" class="rl" text-anchor="middle">GUDANG / KERJA</text>
+<text x="460.0" y="208.79999999999998" class="rl" text-anchor="middle">LAUNDRY</text>
+<text x="166.0" y="418.8" class="rl" text-anchor="middle">TANGGA</text>
+<text x="166.0" y="321.92" class="rl" text-anchor="middle">KM</text>
+<text x="194.0" y="606.4" class="rl" text-anchor="middle">RUANG TAMU</text>
+<text x="390.0" y="550.4000000000001" class="rl" text-anchor="middle">LDK</text>
+<text x="434.8" y="309.59999999999997" class="rl" text-anchor="middle">dapur</text>
+<text x="462.8" y="794.0" class="rl" text-anchor="middle">HALAMAN DEPAN</text>
+<text x="530.0" y="628.8000000000001" class="rl" text-anchor="middle"></text>
+<text x="530.0" y="169.60000000000002" class="ts2" text-anchor="middle" transform="rotate(90 530.0 169.60000000000002)">lorong timur 1 m · pagar</text>
+<text x="506.0" y="488.8" class="ts2" text-anchor="middle" transform="rotate(90 506.0 488.8)">pintu lipat</text>
+<text x="110.0" y="58.0" class="tb" text-anchor="middle">x 0</text>
+<line x1="110.0" y1="64.0" x2="110.0" y2="76.0" class="axis"/>
+<text x="278.0" y="58.0" class="tb" text-anchor="middle">x 3</text>
+<line x1="278.0" y1="64.0" x2="278.0" y2="76.0" class="axis"/>
+<text x="418.0" y="58.0" class="tb" text-anchor="middle">x 5,5</text>
+<line x1="418.0" y1="64.0" x2="418.0" y2="76.0" class="axis"/>
+<text x="502.0" y="58.0" class="tb" text-anchor="middle">x 7</text>
+<line x1="502.0" y1="64.0" x2="502.0" y2="76.0" class="axis"/>
+<text x="96.0" y="84.0" class="tb" text-anchor="end">y 0</text>
+<line x1="100.0" y1="80.0" x2="108.0" y2="80.0" class="axis"/>
+<text x="96.0" y="252.0" class="tb" text-anchor="end">y 3</text>
+<line x1="100.0" y1="248.0" x2="108.0" y2="248.0" class="axis"/>
+<text x="96.0" y="336.0" class="tb" text-anchor="end">y 4,5</text>
+<line x1="100.0" y1="332.0" x2="108.0" y2="332.0" class="axis"/>
+<text x="96.0" y="504.0" class="tb" text-anchor="end">y 7,5</text>
+<line x1="100.0" y1="500.0" x2="108.0" y2="500.0" class="axis"/>
+<text x="96.0" y="672.0" class="tb" text-anchor="end">y 10,5</text>
+<line x1="100.0" y1="668.0" x2="108.0" y2="668.0" class="axis"/>
+<text x="598.0" y="58.0" class="tz" text-anchor="end">UTARA ↑</text>
+<text x="50.0" y="843.6" class="tz">← BARAT (jalan)</text>
+<circle cx="143.6" cy="712.8000000000001" r="9" class="well"/>
+<text x="156.6" y="716.8000000000001" class="tblue" text-anchor="start">sumur bor (posisi dicek)</text>
+<polyline points="143.6,704.4 143.6,679.1999999999999 116.72,679.1999999999999 116.72,393.59999999999997" class="pw"/>
+<circle cx="116.72" cy="393.59999999999997" r="5" class="rise"/>
+<text x="122.72" y="645.6" class="tblue" text-anchor="start">pipa naik 1"</text>
+<circle cx="127.92" cy="343.2" r="5" class="down"/>
+<text x="135.2" y="357.2" class="tblue" text-anchor="start">dari tandon</text>
+<polyline points="127.92,343.2 127.92,336.48 230.39999999999998,336.48 230.39999999999998,258.08000000000004 457.2,258.08000000000004 457.2,337.59999999999997 468.40000000000003,337.59999999999997" class="pw"/>
+<polyline points="434.8,258.08000000000004 434.8,136.0 462.8,136.0" class="pw"/>
+<polyline points="121.2,336.48 121.2,254.72 182.8,254.72" class="pw"/>
+<polyline points="121.2,301.20000000000005 116.72,301.20000000000005" class="pw"/>
+<polyline points="230.39999999999998,336.48 230.39999999999998,432.8 272.4,432.8 272.4,674.7199999999999 390.0,674.7199999999999 390.0,682.0" class="pw"/>
+<polyline points="272.4,674.7199999999999 255.6,674.7199999999999 255.6,682.0" class="pw"/>
+<text x="311.6" y="416.0" class="tblue" text-anchor="start">pipa ditanam di lantai/dinding</text>
+<text x="311.6" y="429.0" class="tblue" text-anchor="start">sebelum lantai difinishing</text>
+<rect x="130.16000000000003" y="251.92" width="21.28" height="8.96" class="fx"/>
+<ellipse cx="140.8" cy="273.20000000000005" rx="10.08" ry="12.32" class="fx"/>
+<rect x="170.20000000000002" y="253.6" width="25.2" height="16.8" rx="4" class="fx"/>
+<rect x="114.48" y="292.79999999999995" width="47.6" height="34.72" class="shz"/>
+<circle cx="117.84" cy="301.20000000000005" r="5" class="fx"/>
+<rect x="121.8" y="311.32" width="10" height="10" class="fdr"/><line x1="121.8" y1="316.32" x2="131.8" y2="316.32" class="fdl"/>
+<rect x="206.60000000000002" y="344.32000000000005" width="14.0" height="20.16" rx="4" class="fx"/>
+<polyline points="188.39999999999998,336.48 188.39999999999998,346.0 206.32,346.0" class="pw"/>
+<polyline points="213.60000000000002,357.2 213.60000000000002,368.40000000000003 244.4,368.40000000000003" class="pk"/>
+<text x="247.20000000000002" y="379.59999999999997" class="tdet" text-anchor="start">wastafel cuci tangan</text>
+<text x="247.20000000000002" y="392.59999999999997" class="tdet" text-anchor="start">(ceruk bawah tangga)</text>
+<rect x="468.12" y="322.2" width="25.2" height="30.800000000000004" rx="3" class="fx"/>
+<circle cx="493.59999999999997" cy="337.59999999999997" r="4" class="tap"/>
+<text x="460.0" y="346.0" class="tdet" text-anchor="end">sink</text>
+<rect x="462.79999999999995" y="367.0" width="33.6" height="36.4" rx="2" class="fx2"/>
+<text x="460.0" y="388.0" class="tdet" text-anchor="end">kulkas</text>
+<rect x="448.79999999999995" y="88.4" width="33.6" height="33.6" rx="3" class="fx"/>
+<text x="465.59999999999997" y="108.0" class="tdet" text-anchor="middle">MC</text>
+<circle cx="462.8" cy="133.2" r="4" class="tap"/>
+<rect x="483.0" y="145.0" width="10" height="10" class="fdr"/><line x1="483.0" y1="150.0" x2="493.0" y2="150.0" class="fdl"/>
+<circle cx="255.6" cy="682.0" r="4" class="tap"/>
+<text x="248.6" y="686.0" class="tdet" text-anchor="end">kran teras</text>
+<circle cx="390.0" cy="682.0" r="4" class="tap"/>
+<text x="397.0" y="686.0" class="tdet" text-anchor="start">kran taman</text>
+<rect x="143.6" y="738.0" width="72.8" height="33.6" class="tank"/>
+<text x="180.0" y="757.6" class="tdet" text-anchor="middle">sapiteng</text>
+<rect x="406.8" y="715.6" width="28.0" height="25.2" class="tank"/>
+<text x="420.8" y="754.8000000000001" class="tdet" text-anchor="middle">bak kontrol</text>
+<text x="420.8" y="767.8000000000001" class="tdet" text-anchor="middle">+ grease trap</text>
+<circle cx="303.20000000000005" cy="768.8000000000001" r="30.800000000000004" class="tank"/>
+<text x="303.20000000000005" y="771.6" class="tdet" text-anchor="middle">resapan</text>
+<polyline points="480.72,337.59999999999997 499.2,337.59999999999997" class="pk"/>
+<polyline points="488.0,150.0 499.2,150.0 499.2,726.8000000000001 434.8,726.8000000000001" class="pk"/>
+<polyline points="140.8,285.52 140.8,343.2 152.0,354.40000000000003 152.0,738.0" class="pb"/>
+<polyline points="182.8,262.0 205.2,262.0 205.2,323.59999999999997 126.8,323.59999999999997 126.8,319.12" class="pk"/>
+<polyline points="205.2,323.59999999999997 205.2,343.2 244.4,343.2 244.4,707.1999999999999 406.8,721.1999999999999" class="pk"/>
+<polyline points="406.8,735.1999999999999 334.0,763.1999999999999" class="pk"/>
+<polyline points="216.39999999999998,754.8000000000001 272.4,763.1999999999999" class="pb"/>
+<polyline points="334.0,444.0 334.0,460.8 518.8,460.8" class="pk2"/>
+<text x="311.6" y="478.8" class="tbrown" text-anchor="start">buangan KM lt. 2 di bawah dak → keluar dinding timur</text>
+<polyline points="518.8,460.8 518.8,693.1999999999999 227.60000000000002,693.1999999999999 227.60000000000002,738.0 210.8,738.0" class="pb"/>
+<polyline points="530.0,460.8 530.0,730.7199999999999 434.8,730.7199999999999" class="pk"/>
+<text x="536.72" y="539.1999999999999" class="tbrown" text-anchor="start">turun</text>
+<text x="536.72" y="552.1999999999999" class="tbrown" text-anchor="start">di lorong</text>
+<text x="536.72" y="565.1999999999999" class="tbrown" text-anchor="start">timur</text>
+<circle cx="546.8" cy="444.0" r="6" class="rain"/>
+<polyline points="546.8,444.0 546.8,808.0 367.59999999999997,808.0" class="pr"/>
+<circle cx="110.0" cy="539.1999999999999" r="6" class="rain"/>
+<polyline points="103.28,539.1999999999999 103.28,808.0 244.4,808.0" class="pr"/>
+<text x="98.4" y="584.0" class="tteal" text-anchor="end">PH barat</text>
+<text x="546.8" y="427.2" class="tteal" text-anchor="middle">PH timur</text>
+<text x="306.0" y="810.8000000000001" class="tteal" text-anchor="middle">ke saluran / resapan air hujan</text></svg></div>
+<ul class="legend">
+<li><span class="ln" style="border-color:var(--blue)"></span>air bersih</li>
+<li><span class="ln" style="border-color:var(--brown);border-top-width:4px"></span>air kotor kloset → sapiteng</li>
+<li><span class="ln" style="border-color:var(--brown)"></span>air bekas → bak kontrol → resapan</li>
+<li><span class="ln" style="border-color:var(--brown);border-top-style:dashed"></span>pipa di bawah dak</li>
+<li><span class="ln" style="border-color:var(--teal);border-top-style:dashed"></span>air hujan</li>
+</ul>
+<p class="cap">Denah lantai 1 disederhanakan: letak pintu, jendela, sumur bor, dan kWh perlu dicocokkan di lapangan. MC = mesin cuci. Jalur pipa di bawah dak terlihat karena lantai 1 tanpa plafon; dirapatkan ke balok atau ditutup list/boks kecil.</p>
+</figure></section>
+
+<section id="listrik1"><h2>5. Denah listrik lantai 1</h2>
+<p class="sub">Panel utama (PU) di dinding sisi tangga, dekat jalur feeder ke lantai 2. Grup dapur, laundry, pompa, dan stop kontak luar dipisah.</p>
+<figure class="fig"><div class="svgwrap"><svg viewBox="0 0 668 857" role="img" aria-label="Denah listrik lantai 1" xmlns="http://www.w3.org/2000/svg"><rect x="110.0" y="668.0" width="392.0" height="145.6" class="zo"/>
+<rect x="502.0" y="80.0" width="56.0" height="588.0" class="zo"/>
+<rect x="110.0" y="80.0" width="392.0" height="588.0" class="zi"/>
+<rect x="110.0" y="248.0" width="112.0" height="84.0" class="zk"/>
+<rect x="418.0" y="80.0" width="84.0" height="168.0" class="zk"/>
+<rect x="112.8" y="250.79999999999998" width="106.39999999999999" height="246.40000000000003" class="void"/>
+<line x1="115.6" y1="348.24" x2="216.39999999999998" y2="348.24" class="door"/>
+<line x1="115.6" y1="364.48" x2="216.39999999999998" y2="364.48" class="door"/>
+<line x1="115.6" y1="380.72" x2="216.39999999999998" y2="380.72" class="door"/>
+<line x1="115.6" y1="396.96000000000004" x2="216.39999999999998" y2="396.96000000000004" class="door"/>
+<line x1="115.6" y1="413.2" x2="216.39999999999998" y2="413.2" class="door"/>
+<line x1="115.6" y1="429.44" x2="216.39999999999998" y2="429.44" class="door"/>
+<line x1="115.6" y1="445.67999999999995" x2="216.39999999999998" y2="445.67999999999995" class="door"/>
+<line x1="115.6" y1="461.92" x2="216.39999999999998" y2="461.92" class="door"/>
+<line x1="115.6" y1="478.15999999999997" x2="216.39999999999998" y2="478.15999999999997" class="door"/>
+<line x1="110.0" y1="80.0" x2="110.0" y2="668.0" class="wall"/>
+<line x1="110.0" y1="80.0" x2="502.0" y2="80.0" class="wall"/>
+<line x1="502.0" y1="248.0" x2="502.0" y2="427.2" class="wall"/>
+<line x1="502.0" y1="550.4000000000001" x2="502.0" y2="668.0" class="wall"/>
+<line x1="110.0" y1="668.0" x2="166.0" y2="668.0" class="wall"/>
+<line x1="216.39999999999998" y1="668.0" x2="502.0" y2="668.0" class="wall"/>
+<line x1="278.0" y1="80.0" x2="278.0" y2="248.0" class="wall"/>
+<line x1="418.0" y1="80.0" x2="418.0" y2="248.0" class="wall"/>
+<line x1="110.0" y1="248.0" x2="222.0" y2="248.0" class="wall"/>
+<line x1="278.0" y1="248.0" x2="328.4" y2="248.0" class="wall"/>
+<line x1="378.8" y1="248.0" x2="423.59999999999997" y2="248.0" class="wall"/>
+<line x1="462.8" y1="248.0" x2="502.0" y2="248.0" class="wall"/>
+<line x1="110.0" y1="332.0" x2="222.0" y2="332.0" class="wall"/>
+<line x1="222.0" y1="248.0" x2="222.0" y2="267.6" class="wall"/>
+<line x1="222.0" y1="312.40000000000003" x2="222.0" y2="337.59999999999997" class="wall"/>
+<line x1="222.0" y1="371.2" x2="222.0" y2="416.0" class="wall"/>
+<line x1="110.0" y1="500.0" x2="222.0" y2="500.0" class="wall"/>
+<line x1="278.0" y1="500.0" x2="278.0" y2="668.0" class="wall"/>
+<line x1="502.0" y1="80.0" x2="502.0" y2="248.0" class="rail"/>
+<line x1="558.0" y1="80.0" x2="558.0" y2="668.0" class="fence"/>
+<line x1="502.0" y1="427.2" x2="502.0" y2="550.4000000000001" class="door"/>
+<rect x="463.92" y="252.48000000000002" width="33.6" height="112.0" class="counter"/>
+<rect x="104.4" y="74.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="74.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="74.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="242.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="326.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="326.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="326.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="494.4" width="11.2" height="11.2" class="col"/>
+<rect x="104.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="272.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<rect x="496.4" y="662.4" width="11.2" height="11.2" class="col"/>
+<text x="194.0" y="147.2" class="rl" text-anchor="middle">RUANG DOA</text>
+<text x="348.0" y="147.2" class="rl" text-anchor="middle">GUDANG / KERJA</text>
+<text x="460.0" y="208.79999999999998" class="rl" text-anchor="middle">LAUNDRY</text>
+<text x="166.0" y="418.8" class="rl" text-anchor="middle">TANGGA</text>
+<text x="166.0" y="321.92" class="rl" text-anchor="middle">KM</text>
+<text x="194.0" y="606.4" class="rl" text-anchor="middle">RUANG TAMU</text>
+<text x="390.0" y="550.4000000000001" class="rl" text-anchor="middle">LDK</text>
+<text x="434.8" y="309.59999999999997" class="rl" text-anchor="middle">dapur</text>
+<text x="462.8" y="794.0" class="rl" text-anchor="middle">HALAMAN DEPAN</text>
+<text x="530.0" y="628.8000000000001" class="rl" text-anchor="middle"></text>
+<text x="530.0" y="169.60000000000002" class="ts2" text-anchor="middle" transform="rotate(90 530.0 169.60000000000002)">lorong timur 1 m · pagar</text>
+<text x="506.0" y="488.8" class="ts2" text-anchor="middle" transform="rotate(90 506.0 488.8)">pintu lipat</text>
+<text x="110.0" y="58.0" class="tb" text-anchor="middle">x 0</text>
+<line x1="110.0" y1="64.0" x2="110.0" y2="76.0" class="axis"/>
+<text x="278.0" y="58.0" class="tb" text-anchor="middle">x 3</text>
+<line x1="278.0" y1="64.0" x2="278.0" y2="76.0" class="axis"/>
+<text x="418.0" y="58.0" class="tb" text-anchor="middle">x 5,5</text>
+<line x1="418.0" y1="64.0" x2="418.0" y2="76.0" class="axis"/>
+<text x="502.0" y="58.0" class="tb" text-anchor="middle">x 7</text>
+<line x1="502.0" y1="64.0" x2="502.0" y2="76.0" class="axis"/>
+<text x="96.0" y="84.0" class="tb" text-anchor="end">y 0</text>
+<line x1="100.0" y1="80.0" x2="108.0" y2="80.0" class="axis"/>
+<text x="96.0" y="252.0" class="tb" text-anchor="end">y 3</text>
+<line x1="100.0" y1="248.0" x2="108.0" y2="248.0" class="axis"/>
+<text x="96.0" y="336.0" class="tb" text-anchor="end">y 4,5</text>
+<line x1="100.0" y1="332.0" x2="108.0" y2="332.0" class="axis"/>
+<text x="96.0" y="504.0" class="tb" text-anchor="end">y 7,5</text>
+<line x1="100.0" y1="500.0" x2="108.0" y2="500.0" class="axis"/>
+<text x="96.0" y="672.0" class="tb" text-anchor="end">y 10,5</text>
+<line x1="100.0" y1="668.0" x2="108.0" y2="668.0" class="axis"/>
+<text x="598.0" y="58.0" class="tz" text-anchor="end">UTARA ↑</text>
+<text x="50.0" y="843.6" class="tz">← BARAT (jalan)</text>
+<rect x="238.79999999999998" y="670.8000000000001" width="22" height="14" class="kwh"/>
+<text x="238.79999999999998" y="700.8000000000001" class="tagp" text-anchor="start">kWh PLN (dicek)</text>
+<rect x="225.0" y="382.40000000000003" width="10" height="33.6" class="panel"/>
+<text x="239.0" y="402.0" class="tagp" text-anchor="start">PU</text>
+<polyline points="250.0,668.0 250.0,505.59999999999997 230.39999999999998,505.59999999999997 230.39999999999998,416.0" class="feed"/>
+<polyline points="228.72,382.40000000000003 228.72,256.4 115.6,256.4" class="feed"/>
+<rect x="206.32" y="344.32" width="14.0" height="20.16" rx="4" class="fx"/>
+<text x="199.60000000000002" y="357.2" class="tags" text-anchor="end">WCT</text>
+<text x="118.4" y="239.6" class="tgrey" text-anchor="start">feeder ke SP-2 lt. 2 lewat void</text>
+<circle cx="300.4" cy="729.6" r="6" class="arde"/>
+<text x="309.4" y="733.6" class="tgrey" text-anchor="start">arde</text>
+<circle cx="194.0" cy="180.8" r="7" class="lmp"/><line x1="189.0" y1="175.8" x2="199.0" y2="185.8" class="lx"/><line x1="189.0" y1="185.8" x2="199.0" y2="175.8" class="lx"/>
+<circle cx="348.0" cy="119.19999999999999" r="7" class="lmp"/><line x1="343.0" y1="114.19999999999999" x2="353.0" y2="124.19999999999999" class="lx"/><line x1="343.0" y1="124.19999999999999" x2="353.0" y2="114.19999999999999" class="lx"/>
+<circle cx="166.0" cy="449.59999999999997" r="7" class="lmp"/><line x1="161.0" y1="444.59999999999997" x2="171.0" y2="454.59999999999997" class="lx"/><line x1="161.0" y1="454.59999999999997" x2="171.0" y2="444.59999999999997" class="lx"/>
+<circle cx="166.0" cy="290.0" r="7" class="lmp"/><line x1="161.0" y1="285.0" x2="171.0" y2="295.0" class="lx"/><line x1="161.0" y1="295.0" x2="171.0" y2="285.0" class="lx"/>
+<circle cx="255.6" cy="304.0" r="7" class="lmp"/><line x1="250.6" y1="299.0" x2="260.6" y2="309.0" class="lx"/><line x1="250.6" y1="309.0" x2="260.6" y2="299.0" class="lx"/>
+<circle cx="194.0" cy="550.4000000000001" r="7" class="lmp"/><line x1="189.0" y1="545.4000000000001" x2="199.0" y2="555.4000000000001" class="lx"/><line x1="189.0" y1="555.4000000000001" x2="199.0" y2="545.4000000000001" class="lx"/>
+<circle cx="434.8" cy="298.4" r="7" class="lmp"/><line x1="429.8" y1="293.4" x2="439.8" y2="303.4" class="lx"/><line x1="429.8" y1="303.4" x2="439.8" y2="293.4" class="lx"/>
+<circle cx="367.59999999999997" cy="393.59999999999997" r="7" class="lmp"/><line x1="362.59999999999997" y1="388.59999999999997" x2="372.59999999999997" y2="398.59999999999997" class="lx"/><line x1="362.59999999999997" y1="398.59999999999997" x2="372.59999999999997" y2="388.59999999999997" class="lx"/>
+<circle cx="367.59999999999997" cy="612.0" r="7" class="lmp"/><line x1="362.59999999999997" y1="607.0" x2="372.59999999999997" y2="617.0" class="lx"/><line x1="362.59999999999997" y1="617.0" x2="372.59999999999997" y2="607.0" class="lx"/>
+<circle cx="460.0" cy="169.60000000000002" r="7" class="lmpo"/><line x1="455.0" y1="164.60000000000002" x2="465.0" y2="174.60000000000002" class="lx"/><line x1="455.0" y1="174.60000000000002" x2="465.0" y2="164.60000000000002" class="lx"/>
+<circle cx="194.0" cy="687.6" r="7" class="lmpo"/><line x1="189.0" y1="682.6" x2="199.0" y2="692.6" class="lx"/><line x1="189.0" y1="692.6" x2="199.0" y2="682.6" class="lx"/>
+<circle cx="362.0" cy="712.8000000000001" r="7" class="lmpo"/><line x1="357.0" y1="707.8000000000001" x2="367.0" y2="717.8000000000001" class="lx"/><line x1="357.0" y1="717.8000000000001" x2="367.0" y2="707.8000000000001" class="lx"/>
+<circle cx="530.0" cy="304.0" r="7" class="lmpo"/><line x1="525.0" y1="299.0" x2="535.0" y2="309.0" class="lx"/><line x1="525.0" y1="309.0" x2="535.0" y2="299.0" class="lx"/>
+<circle cx="530.0" cy="584.0" r="7" class="lmpo"/><line x1="525.0" y1="579.0" x2="535.0" y2="589.0" class="lx"/><line x1="525.0" y1="589.0" x2="535.0" y2="579.0" class="lx"/>
+<circle cx="348.0" cy="186.39999999999998" r="4" class="fan"/><ellipse cx="348.0" cy="173.39999999999998" rx="4.5" ry="10" class="fanb" transform="rotate(0 348.0 186.39999999999998)"/><ellipse cx="348.0" cy="173.39999999999998" rx="4.5" ry="10" class="fanb" transform="rotate(120 348.0 186.39999999999998)"/><ellipse cx="348.0" cy="173.39999999999998" rx="4.5" ry="10" class="fanb" transform="rotate(240 348.0 186.39999999999998)"/>
+<circle cx="390.0" cy="458.0" r="4" class="fan"/><ellipse cx="390.0" cy="445.0" rx="4.5" ry="10" class="fanb" transform="rotate(0 390.0 458.0)"/><ellipse cx="390.0" cy="445.0" rx="4.5" ry="10" class="fanb" transform="rotate(120 390.0 458.0)"/><ellipse cx="390.0" cy="445.0" rx="4.5" ry="10" class="fanb" transform="rotate(240 390.0 458.0)"/>
+<circle cx="390.0" cy="584.0" r="4" class="fan"/><ellipse cx="390.0" cy="571.0" rx="4.5" ry="10" class="fanb" transform="rotate(0 390.0 584.0)"/><ellipse cx="390.0" cy="571.0" rx="4.5" ry="10" class="fanb" transform="rotate(120 390.0 584.0)"/><ellipse cx="390.0" cy="571.0" rx="4.5" ry="10" class="fanb" transform="rotate(240 390.0 584.0)"/>
+<circle cx="194.0" cy="606.4" r="4" class="fan"/><ellipse cx="194.0" cy="593.4" rx="4.5" ry="10" class="fanb" transform="rotate(0 194.0 606.4)"/><ellipse cx="194.0" cy="593.4" rx="4.5" ry="10" class="fanb" transform="rotate(120 194.0 606.4)"/><ellipse cx="194.0" cy="593.4" rx="4.5" ry="10" class="fanb" transform="rotate(240 194.0 606.4)"/>
+<circle cx="244.4" cy="88.4" r="4.5" class="sw"/><text x="244.4" y="80.4" class="tags" text-anchor="middle">S</text>
+<circle cx="322.79999999999995" cy="239.6" r="4.5" class="sw"/><text x="322.79999999999995" y="231.6" class="tags" text-anchor="middle">S×2</text>
+<circle cx="415.2" cy="239.6" r="4.5" class="sw"/><text x="415.2" y="231.6" class="tags" text-anchor="middle">S</text>
+<circle cx="230.39999999999998" cy="466.40000000000003" r="4.5" class="sw"/><text x="230.39999999999998" y="458.40000000000003" class="tags" text-anchor="middle">S2</text>
+<circle cx="228.72" cy="321.92" r="4.5" class="sw"/><text x="228.72" y="313.92" class="tags" text-anchor="middle">S</text>
+<circle cx="269.6" cy="354.40000000000003" r="4.5" class="sw"/><text x="269.6" y="346.40000000000003" class="tags" text-anchor="middle">S</text>
+<circle cx="118.4" cy="514.0" r="4.5" class="sw"/><text x="118.4" y="506.0" class="tags" text-anchor="middle">S×2</text>
+<circle cx="284.72" cy="516.8" r="4.5" class="sw"/><text x="284.72" y="508.79999999999995" class="tags" text-anchor="middle">S×3</text>
+<circle cx="493.59999999999997" cy="564.4000000000001" r="4.5" class="sw"/><text x="493.59999999999997" y="556.4000000000001" class="tags" text-anchor="middle">S×2</text>
+<circle cx="166.0" cy="661.2800000000001" r="4.5" class="sw"/><text x="166.0" y="653.2800000000001" class="tags" text-anchor="middle">S×2</text>
+<path d="M112.4 164.0 a6 6 0 0 1 12 0 z" class="sk"/><line x1="112.4" y1="164.0" x2="124.4" y2="164.0" class="skl"/>
+<path d="M277.6 113.6 a6 6 0 0 1 12 0 z" class="sk"/><line x1="277.6" y1="113.6" x2="289.6" y2="113.6" class="skl"/>
+<path d="M277.6 147.2 a6 6 0 0 1 12 0 z" class="sk"/><line x1="277.6" y1="147.2" x2="289.6" y2="147.2" class="skl"/>
+<path d="M378.40000000000003 239.6 a6 6 0 0 1 12 0 z" class="sk"/><line x1="378.40000000000003" y1="239.6" x2="390.40000000000003" y2="239.6" class="skl"/>
+<path d="M110.72 584.0 a6 6 0 0 1 12 0 z" class="sk"/><line x1="110.72" y1="584.0" x2="122.72" y2="584.0" class="skl"/>
+<path d="M265.28 600.8000000000001 a6 6 0 0 1 12 0 z" class="sk"/><line x1="265.28" y1="600.8000000000001" x2="277.28" y2="600.8000000000001" class="skl"/>
+<path d="M489.28 617.6 a6 6 0 0 1 12 0 z" class="sk"/><line x1="489.28" y1="617.6" x2="501.28" y2="617.6" class="skl"/>
+<path d="M278.72 438.40000000000003 a6 6 0 0 1 12 0 z" class="sk"/><line x1="278.72" y1="438.40000000000003" x2="290.72" y2="438.40000000000003" class="skl"/>
+<rect x="462.8" y="366.72" width="33.6" height="36.4" rx="2" class="fx2"/>
+<path d="M488.16 407.59999999999997 a6 6 0 0 1 12 0 z" class="sk"/><line x1="488.16" y1="407.59999999999997" x2="500.16" y2="407.59999999999997" class="skl"/><text x="494.16" y="420.59999999999997" class="tags" text-anchor="middle">kulkas</text>
+<path d="M488.16 276.0 a6 6 0 0 1 12 0 z" class="sk"/><line x1="488.16" y1="276.0" x2="500.16" y2="276.0" class="skl"/>
+<path d="M488.16 312.40000000000003 a6 6 0 0 1 12 0 z" class="sk"/><line x1="488.16" y1="312.40000000000003" x2="500.16" y2="312.40000000000003" class="skl"/>
+<path d="M488.16 351.59999999999997 a6 6 0 0 1 12 0 z" class="sk"/><line x1="488.16" y1="351.59999999999997" x2="500.16" y2="351.59999999999997" class="skl"/><text x="494.16" y="342.59999999999997" class="tags" text-anchor="middle">RC</text>
+<rect x="282.48" y="553.1999999999999" width="5" height="61.60000000000001" class="tv"/>
+<text x="289.20000000000005" y="550.4000000000001" class="tagp" text-anchor="start">TV</text>
+<path d="M280.4 623.1999999999999 a6 6 0 0 1 12 0 z" class="sk"/><line x1="280.4" y1="623.1999999999999" x2="292.4" y2="623.1999999999999" class="skl"/><text x="286.4" y="636.1999999999999" class="tags" text-anchor="middle">TV ×2</text>
+<path d="M440.0 86.72 a6 6 0 0 1 12 0 z" class="skw"/><line x1="440.0" y1="86.72" x2="452.0" y2="86.72" class="skl"/><text x="446.0" y="99.72" class="tags" text-anchor="middle">MC</text>
+<path d="M160.0 674.7199999999999 a6 6 0 0 1 12 0 z" class="sko"/><line x1="160.0" y1="674.7199999999999" x2="172.0" y2="674.7199999999999" class="skl"/><text x="166.0" y="687.7199999999999" class="tags" text-anchor="middle">IP44</text>
+<path d="M395.2 674.7199999999999 a6 6 0 0 1 12 0 z" class="sko"/><line x1="395.2" y1="674.7199999999999" x2="407.2" y2="674.7199999999999" class="skl"/><text x="401.2" y="687.7199999999999" class="tags" text-anchor="middle">IP44</text>
+<path d="M154.4 729.6 a6 6 0 0 1 12 0 z" class="skw"/><line x1="154.4" y1="729.6" x2="166.4" y2="729.6" class="skl"/><text x="160.4" y="742.6" class="tags" text-anchor="middle">pompa</text>
+<rect x="279.72" y="181.39999999999998" width="10" height="10" class="data"/><text x="293.72" y="190.39999999999998" class="tags" text-anchor="start">LAN meja</text>
+<rect x="281.4" y="590.1999999999999" width="10" height="10" class="data"/><text x="295.4" y="599.1999999999999" class="tags" text-anchor="start">antena/LAN</text></svg></div>
+<p class="cap">Simbol sama dengan denah listrik lantai 2. Kotak hijau = titik data/antena (conduit kosong). Garis tebal TV = posisi TV di dinding barat LDK. RC = stop kontak rice cooker/dispenser. Saklar tangga 2 arah berpasangan dengan lantai 2.</p>
+</figure></section>
+
+<section id="daftar"><h2>6. Daftar titik</h2>
+<p class="sub">Jumlah untuk perkiraan harga. Mohon harga dipisah antara upah dan material. Panel memakai versi hemat: 8 grup total, satu ELCB 30 mA per panel untuk titik basah, dan boks dengan slot cadangan.</p>
+<h3>Plumbing lantai 2</h3>
+<div class="tblwrap"><table class="stack"><thead><tr><th>Item</th><th>Jumlah</th><th>Letak</th><th>Keterangan</th></tr></thead><tbody><tr><td>Kloset duduk</td><td>2</td><td>KM barat, KM timur</td><td>Air bersih ½" + stop kran; buangan ke pipa yang sudah tertanam</td></tr><tr><td>Shower (mixer panas-dingin)</td><td>2</td><td>KM barat dinding x 5, KM timur dinding y 6</td><td>Kepala shower +2,00; kran mixer +1,00</td></tr><tr><td>Wastafel</td><td>2</td><td>KM barat dinding selatan, KM timur dinding barat</td><td>Kran +0,85; buangan 1¼" disambung ke jalur floor drain di dalam screed</td></tr><tr><td>Floor drain</td><td>2</td><td>Area shower tiap KM</td><td>Mengikuti pipa yang sudah tertanam di dak</td></tr><tr><td>Titik water heater (disiapkan)</td><td>2</td><td>Dinding atas area shower</td><td>Pipa PPR panas ke mixer shower; WH-nya belakangan</td></tr><tr><td>Pompa booster + by-pass</td><td>1 set</td><td>Dag lorong, sebelah tandon</td><td>Dihitung sebagai opsi terpisah; diberi peneduh</td></tr><tr><td>Tandon 600–800 L + pelampung/level</td><td>1</td><td>Dag lorong</td><td>Overflow dan kuras dibuang ke talang</td></tr><tr><td>Pipa naik dari pompa sumur</td><td>1 jalur</td><td>Dinding barat void tangga</td><td>Lewat void, tanpa bobok dak</td></tr><tr><td>Tee + stop kran ke lantai 1</td><td>1</td><td>Lorong utara</td><td>Disiapkan untuk jalur air lantai 1 nanti</td></tr><tr><td>Vent kloset 1½"</td><td>1</td><td>Keluar dinding timur KM timur</td><td>Ujung naik di sisi dag talang, diberi topi</td></tr><tr><td>Pipa air hujan 3"</td><td>2</td><td>Outlet tengah talang dalam barat dan dag talang timur</td><td>Turun ke saluran/resapan di bawah</td></tr><tr><td>Outlet dag lorong 2"</td><td>1</td><td>Pojok barat laut dag lorong</td><td>Juga menampung overflow tandon</td></tr><tr><td>Floor drain balkon utara</td><td>opsi</td><td>Sisi barat balkon (terbuka)</td><td>Buang samping ke tepi utara</td></tr></tbody></table></div>
+<h3>Elektrikal lantai 2</h3>
+<div class="tblwrap"><table class="stack"><thead><tr><th>Item</th><th>Jumlah</th><th>Letak</th><th>Keterangan</th></tr></thead><tbody><tr><td>Panel MCB lantai 2 (SP-2)</td><td>1</td><td>Koridor, dinding barat dekat ujung void, +1,60</td><td>Boks 6 slot: 2 grup aktif + 1 cadangan + 1 ELCB</td></tr><tr><td>Feeder panel lt. 1 → SP-2</td><td>1 jalur</td><td>Lewat dinding barat void tangga</td><td>NYM 3×4 mm² dalam pipa conduit</td></tr><tr><td>Titik lampu dalam</td><td>8</td><td>Lorong, tangga, koridor ×2, kamar ×2, KM ×2</td><td>Lampu KM jenis tahan lembab</td></tr><tr><td>Titik lampu luar</td><td>3</td><td>Balkon utara ×2, balkon selatan</td><td>Armatur outdoor</td></tr><tr><td>Ceiling fan</td><td>3</td><td>Tengah kamar 1, kamar 2, dan koridor</td><td>Dudukan kipas diangkur ke ring/rangka plafon yang kuat</td></tr><tr><td>Saklar</td><td>±12 mata</td><td>8 titik (lihat denah)</td><td>Lorong–tangga dan koridor 2 arah</td></tr><tr><td>Stop kontak umum</td><td>9</td><td>Kamar ×3 masing-masing, koridor ×3 (area kerja di dinding barat)</td><td>Area kerja +0,80 di atas meja; lainnya +0,30</td></tr><tr><td>Titik data (conduit kosong)</td><td>1</td><td>Koridor dinding barat, area kerja</td><td>Opsional, cukup pipa + kotak</td></tr><tr><td>Stop kontak luar IP44</td><td>1</td><td>Balkon utara</td><td>+0,60</td></tr><tr><td>Stop kontak AC (jaga-jaga)</td><td>2</td><td>Dinding timur kamar 1 dan 2, +2,60</td><td>Masuk grup cadangan + jalur pipa AC ke dag talang</td></tr><tr><td>Stop kontak water heater (jaga-jaga)</td><td>2</td><td>KM barat, KM timur, +1,90</td><td>Masuk grup cadangan; nanti lewat ELCB</td></tr><tr><td>Isolator/stop kontak booster IP65</td><td>1</td><td>Dag lorong</td><td>Ikut grup stop kontak (booster ±125 W)</td></tr><tr><td>Conduit kontrol level tandon</td><td>1 jalur</td><td>Tandon → pompa sumur lt. 1</td><td>Untuk pelampung listrik/WLC</td></tr></tbody></table></div>
+<div class="grid2">
+<div><h3>Grup MCB panel SP-2 lantai 2 (versi hemat)</h3>
+<div class="tblwrap"><table class="stack"><thead><tr><th>No</th><th>Grup</th><th>Pengaman</th><th>Kabel</th></tr></thead><tbody><tr><td>1</td><td>Lampu lantai 2</td><td>MCB 6–10 A</td><td>NYM 3×1,5</td></tr><tr><td>2</td><td>Stop kontak + ceiling fan + booster</td><td>MCB 16 A, lewat ELCB 30 mA</td><td>NYM 3×2,5</td></tr><tr><td>3</td><td>Cadangan AC kamar 1 dan 2 + water heater</td><td>Slot kosong, MCB dipasang nanti</td><td>Kabel NYM 3×2,5 ditarik sekarang</td></tr></tbody></table></div></div>
+<div><h3>Grup MCB panel utama (PU) lantai 1 (versi hemat)</h3>
+<div class="tblwrap"><table class="stack"><thead><tr><th>No</th><th>Grup</th><th>Pengaman</th><th>Kabel</th></tr></thead><tbody><tr><td>1</td><td>Lampu dalam + luar</td><td>MCB 10 A</td><td>NYM 3×1,5</td></tr><tr><td>2</td><td>Stop kontak ruang + dapur</td><td>MCB 16 A</td><td>NYM 3×2,5</td></tr><tr><td>3</td><td>Laundry + stop kontak luar</td><td>MCB 16 A, lewat ELCB 30 mA</td><td>NYM 3×2,5</td></tr><tr><td>4</td><td>Pompa sumur</td><td>MCB 10 A</td><td>NYM 3×2,5</td></tr><tr><td>5</td><td>Ke panel lantai 2 (SP-2)</td><td>MCB 16–20 A</td><td>NYM 3×4</td></tr></tbody></table></div></div>
+</div>
+<h3>Plumbing lantai 1</h3>
+<div class="tblwrap"><table class="stack"><thead><tr><th>Item</th><th>Jumlah</th><th>Letak</th><th>Keterangan</th></tr></thead><tbody><tr><td>Pipa dari sumur bor naik ke tandon</td><td>1 jalur</td><td>Halaman depan → dinding barat → void tangga</td><td>PVC AW 1"; posisi sumur dicek</td></tr><tr><td>Pipa turun dari tandon</td><td>1 jalur</td><td>Void tangga → lantai 1</td><td>Gravitasi, stop kran per cabang</td></tr><tr><td>Wastafel cuci tangan model kecil (±35×25 cm)</td><td>1</td><td>Ceruk bawah tangga, selatan KM, menghadap sirkulasi</td><td>Dinding sisi tangga dibuka ±60 cm; cek tinggi bebas di bawah tangga</td></tr><tr><td>KM lantai 1: kloset, shower, wastafel, FD</td><td>1 set</td><td>Bawah tangga, menempel selatan ruang doa</td><td>Kloset ke sapiteng, lainnya ke bak kontrol</td></tr><tr><td>Sink dapur</td><td>1</td><td>Meja dapur dinding timur</td><td>Buangan lewat grease trap</td></tr><tr><td>Kran + buangan mesin cuci</td><td>1</td><td>Laundry</td><td>FD laundry; area semi-terbuka beratap</td></tr><tr><td>Kran luar</td><td>2</td><td>Teras dan taman/carport</td><td>Kran taman ber-sock selang</td></tr><tr><td>Kran tambahan (opsional)</td><td>opsi</td><td>Menyesuaikan kebutuhan</td><td>Mis. kran wudhu atau kran laundry kedua</td></tr><tr><td>Buangan KM lantai 2 turun</td><td>2 jalur</td><td>Di bawah dak → dinding timur → lorong timur</td><td>Hitam dan abu-abu terpisah</td></tr><tr><td>Sapiteng, bak kontrol, resapan</td><td>sesuai rencana</td><td>Bawah halaman depan</td><td>Sapiteng 2 ruang ±2,5 m³, resapan Ø1,2 × 2,5 m</td></tr><tr><td>Pipa air hujan turun + saluran</td><td>2</td><td>Sudut barat dan lorong timur</td><td>Tidak masuk sapiteng</td></tr></tbody></table></div>
+<h3>Elektrikal lantai 1</h3>
+<div class="tblwrap"><table class="stack"><thead><tr><th>Item</th><th>Jumlah</th><th>Letak</th><th>Keterangan</th></tr></thead><tbody><tr><td>kWh PLN (sudah ada)</td><td>1</td><td>Dicek posisinya</td><td>Dari kWh ke PU: NYM/NYY 3×6 mm²</td></tr><tr><td>Panel utama (PU)</td><td>1</td><td>Dinding sisi tangga, selatan ceruk wastafel</td><td>Boks 8 slot: 5 grup + 1 ELCB + slot cadangan</td></tr><tr><td>Arde/grounding</td><td>1</td><td>Halaman depan</td><td>Batang tembaga, tahanan ≤ 5 Ω</td></tr><tr><td>Titik lampu dalam</td><td>9</td><td>Doa, gudang, tangga, KM, sirkulasi, tamu, dapur, makan, keluarga</td><td></td></tr><tr><td>Titik lampu luar</td><td>5</td><td>Laundry, teras, carport, lorong timur ×2</td><td>Armatur outdoor</td></tr><tr><td>Ceiling fan</td><td>4</td><td>Ruang kerja, ruang makan, ruang keluarga, ruang tamu</td><td></td></tr><tr><td>Saklar</td><td>±16 mata</td><td>10 titik (lihat denah)</td><td>Tangga 2 arah dengan lantai 2</td></tr><tr><td>Stop kontak umum</td><td>8</td><td>Doa, ruang kerja ×2, gudang, tamu ×2, LDK ×2</td><td></td></tr><tr><td>Stop kontak dapur</td><td>4</td><td>Meja dapur ×2, rice cooker, kulkas (dinding timur, selatan meja dapur)</td><td>Satu grup dengan stop kontak ruang</td></tr><tr><td>Titik TV</td><td>1</td><td>LDK, dinding barat (menempel ruang tamu)</td><td>Stop kontak ×2 + antena/LAN di belakang TV, +0,60</td></tr><tr><td>Stop kontak mesin cuci</td><td>1</td><td>Laundry</td><td>Lewat ELCB 30 mA</td></tr><tr><td>Stop kontak luar IP44</td><td>2</td><td>Teras, carport</td><td>Lewat ELCB 30 mA</td></tr><tr><td>Kontrol pompa sumur</td><td>1</td><td>Dekat sumur</td><td>Grup sendiri; kabel kontrol dari tandon</td></tr><tr><td>Titik data (conduit kosong)</td><td>1</td><td>Meja kerja</td><td>Opsional, cukup pipa + kotak</td></tr></tbody></table></div>
+<div class="grid2">
+<div><h3>Elevasi titik</h3>
+<div class="tblwrap"><table class="stack"><thead><tr><th>Titik</th><th>Tinggi dari lantai jadi</th></tr></thead><tbody><tr><td>Saklar</td><td>+1,40</td></tr><tr><td>Stop kontak umum</td><td>+0,30</td></tr><tr><td>Stop kontak meja / samping kasur</td><td>+0,60 s.d. +1,00</td></tr><tr><td>Stop kontak AC</td><td>+2,60, dekat unit indoor</td></tr><tr><td>Stop kontak water heater</td><td>+1,90, jauh dari semburan shower</td></tr><tr><td>Panel SP-2</td><td>+1,60 (bawah boks)</td></tr><tr><td>Kepala shower</td><td>+2,00</td></tr><tr><td>Kran mixer shower</td><td>+1,00</td></tr><tr><td>Kran wastafel</td><td>+0,85</td></tr><tr><td>Stop kran kloset</td><td>+0,25</td></tr></tbody></table></div></div>
+</div></section>
+
+<section id="spek"><h2>7. Spesifikasi standar menengah</h2>
+<p class="sub">Acuan untuk perhitungan; merek boleh diganti yang setara setelah dibahas.</p>
+<div class="tblwrap"><table class="stack"><thead><tr><th>Bagian</th><th>Spesifikasi</th></tr></thead><tbody><tr><td>Pipa air bersih</td><td>PVC AW ½"–¾" atau PPR PN10 (Rucika / Wavin / setara)</td></tr><tr><td>Pipa air panas</td><td>PPR PN20 ½"</td></tr><tr><td>Pipa buangan</td><td>PVC kelas D: 3"–4" kloset, 2" floor drain, 1¼"–1½" wastafel dan vent</td></tr><tr><td>Pipa air hujan</td><td>PVC kelas D 3", klem tiap ±1 m</td></tr><tr><td>Kabel</td><td>NYM SNI (Eterna / Supreme / Kabelmetal / setara)</td></tr><tr><td>Conduit</td><td>PVC 20 mm tertanam di dinding, tidak ada kabel tanpa pipa</td></tr><tr><td>Saklar dan stop kontak</td><td>Broco / Panasonic / setara, ber-grounding</td></tr><tr><td>MCB / ELCB</td><td>Schneider / Chint / setara SNI; cukup 1 ELCB 30 mA per panel untuk titik basah</td></tr><tr><td>Grounding</td><td>Mengikuti panel utama lantai 1 (arde ditanam saat instalasi lt. 1)</td></tr></tbody></table></div>
+</section>
+
+<style>
+ol.notes{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
+.flag{background:var(--hl);border-left:3px solid var(--yel);padding:12px 16px;max-width:80ch}
+.flag p{margin:0}
+</style>
+<section id="catatan"><h2>8. Catatan dan hal yang dicek saat survei</h2>
+<ol class="notes">
+<li><b>Urutan</b>: lantai 2 dikerjakan dulu. Untuk lantai 1, jalur pipa di lantai (air, buangan, ke sapiteng) sebaiknya ditanam sebelum lantai difinishing, walaupun titik dan perlengkapannya dipasang belakangan.</li>
+<li><b>Pipa tertanam di dak</b>: ukur diameter dan pastikan peruntukannya (keliling ±28 cm = 3", ±35 cm = 4", ±19 cm = 2"). Potong rata dengan lantai KM jadi +0,09 setelah lapisan waterproof.</li>
+<li><b>Jalur di bawah dak lantai 1</b>: lantai 1 tanpa plafon, jadi pipa buangan di bawah dak akan terlihat. Mohon usulkan jalur yang paling rapi (merapat ke balok/dinding) sampai turun ke sapiteng dan resapan.</li>
+<li><b>Kloset ke sapiteng, floor drain dan wastafel ke bak kontrol</b> lalu resapan. Jangan dicampur.</li>
+<li><b>Pipa air bersih lewat dinding</b>, tidak lewat lantai KM (lantai KM tipis, tanpa isian bata). Tidak boleh memotong tanggul KM.</li>
+<li><b>Pipa naik dan feeder listrik</b> lewat dinding barat void tangga supaya dak tidak perlu dibobok.</li>
+<li><b>Daya PLN</b> dicek di meteran. Kalau nanti 2 AC dan water heater dipakai bersamaan dengan pompa, kemungkinan perlu naik daya; mohon beri masukan.</li>
+<li><b>Panel utama lantai 1 dan grounding</b> belum ada. Kalau lantai 1 belum ikut dikerjakan, perkiraan lantai 2 cukup sampai feeder, tapi letak panel utama sebaiknya disepakati dari awal.</li>
+<li><b>Dudukan ceiling fan</b> perlu angkur kuat ke dag/ring, bukan ke plafon gypsum.</li>
+</ol>
+<div class="flag"><p>Lantai 2 disusun dari Gambar Arsitektur Lantai 2 rev 14 Nov 2026. Lantai 1 disusun dari denah ruang yang lebih lama dan perlu dikoreksi pemilik. Posisi perlengkapan KM bersifat usulan karena letak pasti pipa tertanam belum diukur.</p></div>
+</section>
+</div></body></html>
