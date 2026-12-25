@@ -78,7 +78,7 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
       <h1>Tanggul Kamar Mandi Lantai 2</h1>
       <p class="lead">KM barat dan KM timur di atas dag rata: tanggul beton di bawah semua dinding, lapisan waterproofing, screed, dan keramik. Pilih tahap untuk melihat urutan pemasangan, atau potong modelnya untuk melihat susunan lapisan.</p>
     </div>
-    <div class="meta">Rumah Jogokerten, Trimulyo<br>x = 3–7 m, y = 6–7,5 m<br>skematik · rev. 27 Okt 2026</div>
+    <div class="meta">Rumah Jogokerten, Trimulyo<br>x = 3–7 m, y = 6–7,5 m<br>skematik · rev. 25 Des 2026 (pintu KM timur)</div>
   </header>
 
   <div class="stage" id="stage">
@@ -1446,7 +1446,7 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   const F = {lindung:0.02, screed:0.075, wp2:0.079, ker:0.091, ambang:0.10};   // lantai KM ±9 cm, tanpa isian
   // jalur dinding KM: [x0,y0,x1,y1] di garis as
   const lines = [ [3,6,7,6], [3,7.5,7,7.5], [3,6,3,7.5], [7,6,7,7.5], [5,6,5,7.5] ];
-  const doors = [ {axis:'y', c:3, a:6.4, b:7.1, name:'Pintu KM barat'}, {axis:'x', c:7.5, a:5.6, b:6.3, name:'Pintu KM timur'} ];
+  const doors = [ {axis:'y', c:3, a:6.4, b:7.1, name:'Pintu KM barat'}, {axis:'x', c:7.5, a:6.2, b:6.9, name:'Pintu KM timur'} ];
   // potong garis menjadi segmen di luar pintu
   function segments(){
     const out=[];
@@ -1557,7 +1557,7 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   label('Lapisan pelindung + floor drain pendek', 4.0,6.3,0.1,6);
   label('Screed + WP lapis 2', 6.4,7.25,0.22,7);
   label('Ambang granit', 3.0,6.75,0.35,8);
-  label('Pintu KM timur', 5.95,7.5,0.45,8);
+  label('Pintu KM timur', 6.55,7.5,0.45,8);
   label('Kloset P-trap', 4.55,7.05,0.85,8);
   label('Floor drain', 5.2,6.45,0.28,8);
   label('KM barat', 3.8,6.6,0.2,0);
